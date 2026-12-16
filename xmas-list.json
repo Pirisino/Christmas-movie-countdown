@@ -530,6 +530,18 @@
       "kids": true
     },
     {
+      "id": "miracolo-nella-34a-strada-1994",
+      "title": "Miracolo nella 34ª strada",
+      "original": "Miracle on 34th Street",
+      "year": 1994,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 114,
+      "essential": false,
+      "kids": true,
+      "note": "Il remake con Richard Attenborough."
+    },
+    {
       "id": "scrivimi-fermo-posta",
       "title": "Scrivimi fermo posta",
       "original": "The Shop Around the Corner",
@@ -585,6 +597,17 @@
       "essential": false,
       "kids": true,
       "note": "Musical con Albert Finney."
+    },
+    {
+      "id": "jack-frost",
+      "title": "Jack Frost",
+      "year": 1998,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 101,
+      "essential": false,
+      "kids": true,
+      "note": "Con Michael Keaton: un papà che torna come pupazzo di neve."
     },
     {
       "id": "harry-potter-e-la-pietra-filosofale",
