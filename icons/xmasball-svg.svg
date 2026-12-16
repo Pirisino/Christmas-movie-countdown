@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1E382B" />
+      <stop offset="65%" stop-color="#122119" />
+      <stop offset="100%" stop-color="#0B140F" />
+    </radialGradient>
+
+    
+    <radialGradient id="ambientGlow" cx="50%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#D4A359" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#D4A359" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="sphereGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#E04F56" />
+      <stop offset="48%" stop-color="#AD242B" />
+      <stop offset="88%" stop-color="#731217" />
+      <stop offset="100%" stop-color="#570C10" />
+    </radialGradient>
+
+    
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    
+    <linearGradient id="goldCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A67932" />
+      <stop offset="35%" stop-color="#F2D28B" />
+      <stop offset="70%" stop-color="#D4A359" />
+      <stop offset="100%" stop-color="#8C6223" />
+    </linearGradient>
+
+    
+    <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2CC" />
+      <stop offset="55%" stop-color="#F0CA7D" />
+      <stop offset="100%" stop-color="#C99442" />
+    </linearGradient>
+
+    
+    <filter id="playShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3D0609" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+  <circle cx="256" cy="276" r="210" fill="url(#ambientGlow)" />
+
+  
+  <line x1="256" y1="62" x2="256" y2="85" stroke="#D4A359" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+  <circle cx="256" cy="95" r="11" fill="none" stroke="url(#goldCapGrad)" stroke-width="5" />
+  <rect x="235" y="105" width="42" height="22" rx="4" fill="url(#goldCapGrad)" />
+  <rect x="231" y="122" width="50" height="7" rx="3.5" fill="#9E7130" />
+
+  
+  <circle cx="256" cy="276" r="150" fill="url(#sphereGrad)" />
+  
+  <circle cx="256" cy="276" r="149" fill="none" stroke="#F5C97B" stroke-width="2" opacity="0.22" />
+
+  
+  <ellipse cx="198" cy="204" rx="44" ry="20" transform="rotate(-38 198 204)" fill="url(#shineGrad)" />
+
+  
+  <path d="M328 196 L331 205 L340 208 L331 211 L328 220 L325 211 L316 208 L325 205 Z" fill="#FCE5A6" opacity="0.75" />
+  <path d="M186 338 L188 344 L194 346 L188 348 L186 354 L184 348 L178 346 L184 344 Z" fill="#FCE5A6" opacity="0.45" />
+
+  
+  <g filter="url(#playShadow)">
+    <path d="M231 230 L308 276 L231 322 Z" fill="url(#playGrad)" stroke="url(#playGrad)" stroke-width="12" stroke-linejoin="round" />
+  </g>
+</svg>

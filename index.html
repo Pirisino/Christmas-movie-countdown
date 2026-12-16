@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Road to Christmas</title>
+<meta name="description" content="Tracker personale dei grandi classici di Natale: film e serie, con countdown e spunte.">
+<meta name="theme-color" content="#122119">
+<script>
+// Tema scelto: applicato subito, prima che la pagina si disegni, per evitare lampi di colore.
+function setAppTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('xmas-theme', theme); } catch (e) {}
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'midnight' ? '#0B132B' : '#122119');
+  }
+}
+
+// Al caricamento pagina
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('xmas-theme'); } catch (e) {}
+  setAppTheme(saved === 'midnight' ? 'midnight' : 'vintage');
+})();
+</script>
+<!-- Anteprima del link quando viene condiviso. Dopo la pubblicazione aggiungi og:url e og:image con l'indirizzo vero (vedi README). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Road to Christmas">
+<meta property="og:description" content="I grandi classici di Natale, film e serie, con countdown e spunte.">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Natale">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   TEMA 1: CINEMA VINTAGE (Verde Abete & Oro)
+   Coordinato all'icona Biglietto
+   ========================================= */
+:root,
+[data-theme="vintage"] {
+  --bg-page: #122119;
+  --bg-surface: #192E23;
+  --bg-surface-hover: #213B2D;
+  --border-subtle: rgba(227, 179, 92, 0.24);
+  --border-strong: #E3B35C;
+
+  --text-primary: #F5E6C4;      /* Oro champagne per lettura fluida */
+  --text-secondary: #C7B282;    /* Oro tenue per anno, durata, note */
+  --accent-primary: #E3B35C;    /* Oro ottone per titoli e countdown */
+  --accent-badge: #9E2329;      /* Rosso bacca dell'incisione icona */
+  --accent-badge-text: #FCE7A6;
+  --snow-opacity: 0;
+  --lights-opacity: 1;
+
+  /* Colori di supporto dell'app */
+  --accent-soft: #F7EBCB;       /* riflesso chiaro dell'oro (titolo, scintille) */
+  --accent-deep: #A87A2E;       /* ombra dell'oro (titolo, barra) */
+  --glow: 227, 179, 92;         /* oro in RGB per bagliori */
+  --kids: #8FD6A6;
+  --ess-ring: #C9545A;          /* contorno delle palline Essential non viste */
+  --danger: #E8877A;
+  --overlay: rgba(9, 19, 13, 0.94);
+}
+
+/* =========================================
+   TEMA 2: NOTTE STELLATA (Blu Scuro & Neve)
+   ========================================= */
+[data-theme="midnight"] {
+  --bg-page: #0B132B;
+  --bg-surface: #152142;
+  --bg-surface-hover: #1D2D59;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: #7CC6FE;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8C5E0;
+  --accent-primary: #F7D469;    /* Oro stella cometa */
+  --accent-badge: #26407A;
+  --accent-badge-text: #FFFFFF;
+  --snow-opacity: 1;
+  --lights-opacity: 0;
+
+  --accent-soft: #FFF3CC;
+  --accent-deep: #C9A23E;
+  --glow: 247, 212, 105;
+  --kids: #7FE0B0;
+  --ess-ring: #E0646C;
+  --danger: #FF9B8E;
+  --overlay: rgba(6, 10, 24, 0.94);
+}
+
+:root{
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 190px);background:var(--bg-page)}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font: 400 16px/1.5 var(--body);
+  -webkit-text-size-adjust: 100%;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   NEVE CHE CADE (Attiva solo su Notte Stellata)
+   ========================================= */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -280px 0 0 0;          /* copre anche lo spostamento massimo (260px) */
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--snow-opacity);
+  transition: opacity 0.5s ease;
+  background-repeat: repeat;
+}
+
+/* Primo piano: fiocchi leggermente più grandi e veloci */
+body::before {
+  background-image:
+    radial-gradient(2.5px 2.5px at 25px 40px, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(2px 2px at 110px 150px, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(3px 3px at 175px 85px, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  background-size: 220px 220px;
+  animation: snowfall 14s linear infinite;
+}
+
+/* Secondo piano: nevischio fine e lento */
+body::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 30px, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 140px 120px, rgba(255, 255, 255, 0.3) 50%, transparent 100%),
+    radial-gradient(2px 2px at 195px 190px, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  background-size: 260px 260px;
+  animation: snowfall-slow 24s linear infinite;
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(110px) translateX(12px); }
+  100% { transform: translateY(220px) translateX(0); }
+}
+/* Stesso movimento, ma lungo quanto la tessera da 260px: così il giro ricomincia senza scatti. */
+@keyframes snowfall-slow {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(130px) translateX(12px); }
+  100% { transform: translateY(260px) translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+/* =========================================
+   LUCI CALDE (Attive solo su Cinema Vintage)
+   Luci sfocate che si accendono e si spengono lentamente, ognuna con il suo ritmo.
+   ========================================= */
+.lights{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:var(--lights-opacity);transition:opacity .5s ease}
+.lights i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--c),.9) 0%,rgba(var(--c),.35) 30%,rgba(var(--c),0) 70%);
+  --k:1.8;opacity:0;animation:warmglow var(--d) ease-in-out var(--w) infinite}
+/* Lucine piccole: più nitide, come lampadine lontane */
+.lights i.bulb{--k:1.25;background:radial-gradient(circle,rgba(255,214,176,.95) 0%,rgba(var(--c),.8) 18%,rgba(var(--c),.18) 45%,rgba(var(--c),0) 70%)}
+@keyframes warmglow{
+  0%,100%{opacity:0;transform:scale(.85)}
+  40%,60%{opacity:calc(var(--o) * var(--k));transform:scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .lights i{animation:none;opacity:calc(var(--o) * var(--k) * .6)}
+}
+
+/* Fascia sotto la tacca del telefono */
+.notch{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-page)}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 16px 56px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--border-strong);outline-offset:2px}
+
+/* Hero */
+header{position:relative;padding:34px 0 18px;overflow:hidden}
+header::before{content:"";position:absolute;left:50%;top:60%;width:520px;max-width:120vw;height:300px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(var(--glow),.16),rgba(var(--glow),.05) 55%,transparent);pointer-events:none}
+.hero-star{position:absolute;top:6px;right:-6px;width:clamp(120px,34vw,180px);color:var(--accent-primary);opacity:.55;pointer-events:none;
+  filter:drop-shadow(0 0 18px rgba(var(--glow),.5))}
+h1{position:relative;margin:0;font:900 clamp(46px,14vw,80px)/.92 var(--display);letter-spacing:-.01em;max-width:85%;
+  background:linear-gradient(176deg,var(--accent-soft) 0%,var(--accent-primary) 55%,var(--accent-deep) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.8)) drop-shadow(0 0 20px rgba(var(--glow),.2))}
+.sub{position:relative;color:var(--text-secondary);margin:12px 0 0;font-size:15px}
+.clock{position:relative;display:flex;gap:6px;margin-top:24px}
+.clock[hidden]{display:none}
+.u{flex:1;text-align:center;padding:10px 0 8px;border:1px solid var(--border-subtle);border-radius:8px;background:linear-gradient(180deg,var(--bg-surface-hover),var(--bg-surface));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg-surface-hover) 80%,transparent),color-mix(in srgb,var(--bg-surface) 80%,transparent))}
+.u b{display:block;font:900 40px/1 var(--display);color:var(--accent-primary);font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(var(--glow),.45)}
+.u span{display:block;font-size:12px;color:var(--text-secondary);margin-top:4px}
+.merry{position:relative;margin:24px 0 0;font:900 clamp(40px,12vw,64px)/1 var(--display);color:var(--accent-primary);text-shadow:0 0 22px rgba(var(--glow),.55)}
+.when{position:relative;margin:10px 0 0;font-size:14px;color:var(--text-secondary)}
+.hero-actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.share{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;
+  border:1px solid var(--border-strong);border-radius:999px;background:var(--accent-badge);color:var(--accent-badge-text);font-weight:600;font-size:14px;cursor:pointer;transition:box-shadow .2s}
+.share:hover{box-shadow:0 0 12px rgba(var(--glow),.45)}
+.share.ghost{background:none;border-color:var(--border-subtle);color:var(--text-secondary)}
+.share svg{width:16px;height:16px;flex:none}
+#themeBtn svg{width:18px;height:18px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:30;transform:translate(-50%,12px);
+  background:var(--bg-surface-hover);border:1px solid var(--border-strong);color:var(--text-primary);border-radius:8px;padding:9px 16px;font-size:14px;
+  box-shadow:0 0 16px rgba(var(--glow),.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Barra fissa */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg-page);padding:12px 0 10px;border-bottom:1px solid var(--border-subtle);transition:background-color .35s ease}
+/* Se il browser lo permette, barra semitrasparente e sfocata: le luci passano sotto senza un taglio netto. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .bar{background:color-mix(in srgb,var(--bg-page) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+}
+.prog{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--text-secondary);margin-bottom:6px}
+.prog b{color:var(--text-primary);font-weight:600}
+.track{height:6px;background:var(--bg-surface-hover);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent-deep),var(--accent-primary));box-shadow:0 0 10px rgba(var(--glow),.55);transition:width .35s ease}
+.essline{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--text-secondary)}
+.essline svg{width:13px;height:13px;color:var(--accent-primary);flex:none}
+.essline b{color:var(--accent-primary);font-weight:600}
+.seg{display:flex;margin-top:12px;border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;background:var(--bg-surface)}
+.seg button{flex:1;background:none;border:0;padding:9px 6px;font-weight:600;font-size:15px;cursor:pointer;color:var(--text-secondary)}
+.seg button[aria-pressed="true"]{background:var(--accent-badge);color:var(--accent-badge-text);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;border:1px solid var(--border-subtle);background:none;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;color:var(--text-secondary)}
+.chip[aria-pressed="true"]{border-color:var(--border-strong);color:var(--border-strong)}
+.chip[data-f="kidsOnly"][aria-pressed="true"]{border-color:var(--kids);color:var(--kids)}
+
+/* Card in cima: consiglio del giorno e piano */
+.card{background:linear-gradient(180deg,var(--bg-surface-hover),var(--bg-surface));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg-surface-hover) 84%,transparent),color-mix(in srgb,var(--bg-surface) 84%,transparent));border:1px solid var(--border-subtle);border-radius:10px;padding:16px 18px;margin-top:18px}
+.card h3{font:700 22px/1.1 var(--display);margin:0 0 6px;color:var(--text-primary)}
+.card p{margin:0 0 10px;color:var(--text-secondary);font-size:15px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-primary);margin:0 0 6px}
+.pick-t{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:700 22px/1.15 var(--display);color:var(--text-primary)}
+.pick-t:hover{text-decoration:underline;text-decoration-color:var(--accent-primary)}
+.pick .m{margin-top:6px}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--border-subtle);background:none;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-secondary)}
+.btn.primary{border-color:var(--border-strong);color:var(--accent-badge-text);background:var(--accent-badge)}
+.plan{border-color:var(--border-strong)}
+.plan .kicker{color:var(--border-strong)}
+.plan b{color:var(--text-primary)}
+
+/* Lista */
+.group{margin-top:30px}
+/* Il titolo della categoria è un pulsante: un tocco la chiude o la riapre */
+.ghead{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.sigil{flex:none;width:32px;height:32px;color:var(--text-secondary)}
+.gdone .ghead .sigil{color:var(--accent-primary);filter:drop-shadow(0 0 6px rgba(var(--glow),.7))}
+.ghead h2{flex:1;font:900 26px/1.05 var(--display);margin:0;color:var(--text-primary)}
+.chev{flex:none;width:22px;height:22px;color:var(--text-secondary);transition:transform .25s}
+.closed .chev{transform:rotate(-90deg)}
+.gmeta{color:var(--text-secondary);font-size:13px;margin:2px 0 6px 44px}
+.closed .gmeta{margin-bottom:0}
+.saga{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px 44px;font:700 18px/1.2 var(--display);color:var(--accent-primary)}
+.saga span{font:400 13px var(--body);color:var(--text-secondary)}
+ol{list-style:none;margin:0;padding:0}
+li{position:relative}
+/* Filo verticale solo tra titoli collegati (saghe e seguiti): le palline sembrano appese. */
+li.lp::before,li.ln::after{content:"";position:absolute;left:15px;width:2px;background:var(--border-subtle)}
+li.lp::before{top:0;height:27px}
+li.ln::after{top:27px;bottom:0}
+li.lpd::before,li.lnd::after{background:var(--accent-primary);box-shadow:0 0 6px rgba(var(--glow),.45)}
+.item{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:10px 0;cursor:pointer;border-radius:8px;transition:background .6s}
+.item.flash{background:rgba(var(--glow),.14)}
+/* Pallina di Natale: vuota da vedere, piena e accesa quando è vista. */
+.node{flex:none;width:32px;height:32px;position:relative;z-index:1}
+.node svg{display:block;width:32px;height:32px;fill:none;stroke:var(--text-secondary);stroke-opacity:.45;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:filter .25s}
+.node .ball{fill:var(--bg-page)}
+.node .band{opacity:.6}
+.ess .node svg{stroke:var(--ess-ring);stroke-opacity:1}
+.done .node svg{stroke:var(--accent-soft);stroke-opacity:1;filter:drop-shadow(0 0 6px rgba(var(--glow),.6))}
+.done .node .ball{fill:url(#ballFill);stroke:var(--accent-primary)}
+.done .node .band{opacity:1;stroke-width:1.8}
+.done .node .cap{stroke:var(--accent-primary)}
+.info{min-width:0;padding-top:2px}
+.t{font-weight:600;line-height:1.3;color:var(--text-primary)}
+.done .t{color:var(--text-secondary)}
+.o{display:block;font-size:13px;color:var(--text-secondary);font-style:italic;margin-top:1px}
+.m{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-top:3px}
+.m svg{width:15px;height:15px;flex:none}
+.badges{display:inline-flex;gap:6px;margin-left:6px;vertical-align:1px}
+.b{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.b.ess{background:var(--accent-badge);color:var(--accent-badge-text);border-color:var(--accent-badge)}
+.b.kids{color:var(--kids)}
+.note{display:block;font-size:13px;color:var(--text-secondary);margin-top:3px}
+.empty{color:var(--text-secondary);padding:32px 0 0 44px}
+
+/* Card in fondo e footer */
+.card.foot{margin-top:36px}
+.card.foot h3{font-size:24px}
+.card ol.steps{list-style:decimal;padding-left:20px;color:var(--text-primary)}
+.card ol.steps li{margin:3px 0;font-size:15px}
+.card h4{margin:14px 0 4px;font-size:15px}
+.hist{list-style:none;padding:0;margin:4px 0 0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border-subtle);font-size:15px}
+.hist li:first-child{border-top:0}
+.hist span{color:var(--text-secondary)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent-primary);text-decoration:underline;cursor:pointer;font-size:14px}
+footer{margin-top:32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--text-secondary)}
+.danger{color:var(--danger)}
+
+/* Celebrazione */
+.cele{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--overlay);opacity:0;pointer-events:none;transition:opacity .3s}
+.cele.on{opacity:1;pointer-events:auto}
+.cbox{position:relative;text-align:center;padding:0 24px}
+.cbox .sigil{width:120px;height:120px;color:var(--accent-primary);margin:0 auto;filter:drop-shadow(0 0 22px rgba(var(--glow),.85));transform:scale(.6);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.cele.on .cbox .sigil{transform:scale(1)}
+.cbox h3{font:900 38px/1.05 var(--display);margin:22px 0 6px;color:var(--text-primary)}
+.cbox p{margin:0 0 18px;color:var(--text-secondary)}
+.cbox button{background:var(--accent-badge);border:1px solid var(--border-strong);color:var(--accent-badge-text);border-radius:999px;padding:9px 22px;font-weight:600;cursor:pointer}
+.spark{position:absolute;left:50%;top:60px;font-size:14px;line-height:1;color:var(--accent-soft);text-shadow:0 0 8px var(--accent-primary);font-style:normal;animation:fly 1.3s ease-out forwards}
+@keyframes fly{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.wrap *,.cele *{transition:none!important;animation:none!important}.spark{display:none}}
+</style>
+</head>
+<body>
+<div class="notch" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true">
+  <i style="--x:6%;--y:10%;--s:230px;--c:255,138,58;--o:0.28;--d:11s;--w:-14s"></i>
+  <i style="--x:88%;--y:8%;--s:200px;--c:226,104,62;--o:0.4;--d:15s;--w:-0s"></i>
+  <i style="--x:20%;--y:38%;--s:200px;--c:255,160,88;--o:0.28;--d:13s;--w:-9s"></i>
+  <i style="--x:94%;--y:34%;--s:230px;--c:196,62,58;--o:0.28;--d:9s;--w:-9s"></i>
+  <i style="--x:4%;--y:62%;--s:170px;--c:255,138,58;--o:0.4;--d:13s;--w:-13s"></i>
+  <i style="--x:78%;--y:58%;--s:170px;--c:226,104,62;--o:0.4;--d:13s;--w:-8s"></i>
+  <i style="--x:30%;--y:86%;--s:230px;--c:255,160,88;--o:0.4;--d:9s;--w:-14s"></i>
+  <i style="--x:90%;--y:88%;--s:140px;--c:196,62,58;--o:0.4;--d:13s;--w:-6s"></i>
+  <i style="--x:55%;--y:22%;--s:200px;--c:255,138,58;--o:0.28;--d:11s;--w:-9s"></i>
+  <i style="--x:48%;--y:70%;--s:230px;--c:226,104,62;--o:0.28;--d:9s;--w:-6s"></i>
+  <i class="bulb" style="--x:14%;--y:22%;--s:18px;--c:255,138,58;--o:0.75;--d:7s;--w:-0s"></i>
+  <i class="bulb" style="--x:70%;--y:14%;--s:22px;--c:226,104,62;--o:0.55;--d:7s;--w:-6s"></i>
+  <i class="bulb" style="--x:36%;--y:52%;--s:30px;--c:196,62,58;--o:0.65;--d:10s;--w:-9s"></i>
+  <i class="bulb" style="--x:84%;--y:46%;--s:30px;--c:236,92,48;--o:0.65;--d:6s;--w:-7s"></i>
+  <i class="bulb" style="--x:12%;--y:80%;--s:26px;--c:255,138,58;--o:0.55;--d:6s;--w:-6s"></i>
+  <i class="bulb" style="--x:62%;--y:78%;--s:30px;--c:226,104,62;--o:0.75;--d:10s;--w:-0s"></i>
+  <i class="bulb" style="--x:96%;--y:70%;--s:30px;--c:255,160,88;--o:0.55;--d:10s;--w:-9s"></i>
+  <i class="bulb" style="--x:42%;--y:8%;--s:26px;--c:236,92,48;--o:0.55;--d:7s;--w:-1s"></i>
+  <i class="bulb" style="--x:26%;--y:64%;--s:18px;--c:196,62,58;--o:0.55;--d:7s;--w:-2s"></i>
+  <i class="bulb" style="--x:74%;--y:94%;--s:22px;--c:226,104,62;--o:0.55;--d:8s;--w:-3s"></i>
+</div>
+<!-- Sfumatura delle palline di Natale spuntate, usata dalle icone della lista -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="ballFill" cx="38%" cy="38%" r="70%"><stop offset="0" stop-color="#ff8a92"/><stop offset=".45" stop-color="#d0414b"/><stop offset="1" stop-color="#7a1820"/></radialGradient></defs>
+</svg>
+<div class="wrap">
+  <header>
+    <svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M50 8l9 31 31 11-31 11-9 31-9-31-31-11 31-11z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M50 26l4 18 18 6-18 6-4 18-4-18-18-6 18-6z" fill="currentColor" fill-opacity=".35"/>
+      <path d="M22 22l10 10M78 22L68 32M22 78l10-10M78 78L68 68" stroke-linecap="round"/>
+    </svg>
+    <h1 id="title">Road to Christmas</h1>
+    <p class="sub">I grandi classici di Natale, film e serie, da vedere almeno una volta l'anno.</p>
+    <div class="clock" id="clock" aria-live="off">
+      <div class="u"><b id="cd">–</b><span>giorni</span></div>
+      <div class="u"><b id="ch">–</b><span>ore</span></div>
+      <div class="u"><b id="cm">–</b><span>minuti</span></div>
+      <div class="u"><b id="cs">–</b><span>secondi</span></div>
+    </div>
+    <p class="merry" id="merry" hidden>Buon Natale!</p>
+    <p class="when" id="when"></p>
+    <div class="hero-actions">
+      <button class="share" id="share" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2M5 4.5L8 1.5l3 3M4.5 7H3.5a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1"/></svg>
+        Condividi
+      </button>
+      <button class="share ghost" id="themeBtn" type="button"></button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="prog"><span><b id="seen">0</b> di <b id="total">0</b> <span id="unit">visti</span></span><span id="left"></span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="essline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 5 5 .5-4 3.5 1.2 5L8 12.3 3.8 15 5 10 1 6.5 6 6z" fill="currentColor"/></svg><span>Essential <span id="season"></span>: <b id="essSeen">0</b> di <b id="essTotal">0</b></span></div>
+    <div class="seg" role="group" aria-label="Lista">
+      <button data-tab="film" aria-pressed="true">Film</button>
+      <button data-tab="serie" aria-pressed="false">Serie TV &amp; Speciali</button>
+    </div>
+    <div class="chips" role="group" aria-label="Filtri">
+      <button class="chip" data-f="essOnly" aria-pressed="false">Solo Essential</button>
+      <button class="chip" data-f="kidsOnly" aria-pressed="false">Per bambini</button>
+      <button class="chip" data-f="hideSeen" aria-pressed="false">Nascondi visti</button>
+    </div>
+  </div>
+
+  <section class="card plan" id="plan" hidden>
+    <p class="kicker">Ce la fai entro Natale?</p>
+    <h3 id="planT"></h3>
+    <p id="planP" style="margin:0"></p>
+  </section>
+
+  <section class="card pick" id="pick" hidden>
+    <p class="kicker" id="pickK">Il consiglio di oggi</p>
+    <button class="pick-t" id="pickT" type="button"></button>
+    <div class="m" id="pickM"></div>
+    <div class="actions">
+      <button class="btn primary" id="pickSeen" type="button">Segna come visto</button>
+      <button class="btn" id="pickNext" type="button">Un altro</button>
+    </div>
+  </section>
+
+  <main id="list"></main>
+
+  <section class="card foot" id="history" hidden>
+    <h3>Stagioni passate</h3>
+    <ul class="hist" id="histList"></ul>
+  </section>
+
+  <section class="card foot" id="install" hidden>
+    <h3>Tienilo sul telefono</h3>
+    <p>Aggiungilo alla schermata Home: si apre come un'app e le spunte restano salvate su questo dispositivo.</p>
+    <h4>iPhone (Safari)</h4>
+    <ol class="steps"><li>Tocca Condividi</li><li>Scegli Aggiungi alla schermata Home</li></ol>
+    <h4>Android (Chrome)</h4>
+    <ol class="steps"><li>Tocca il menu ⋮ in alto a destra</li><li>Scegli Aggiungi a schermata Home → Installa</li></ol>
+    <p style="margin-top:10px">Le spunte vivono nel browser in cui le metti: usa sempre l'icona sulla Home.</p>
+    <button class="linkbtn" id="hideInstall">Non mostrare più</button>
+  </section>
+
+  <footer>
+    <span>Dati salvati solo su questo dispositivo.</span>
+    <button class="linkbtn danger" id="reset">Azzera le spunte di quest'anno</button>
+  </footer>
+</div>
+
+<div class="cele" id="cele" role="dialog" aria-modal="true" aria-labelledby="celeT">
+  <div class="cbox"><div id="celeS"></div><h3 id="celeT"></h3><p id="celeP"></p><button id="celeB">Continua</button></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">{"config": {"title": "Road to Christmas", "targetLabel": "Natale", "storageKey": "xmas-v1", "seasonStartMonth": 11}, "items": [{"id": "mamma-ho-perso-l-aereo", "title": "Mamma ho perso l'aereo", "original": "Home Alone", "year": 1990, "type": "film", "category": "Commedie per tutta la famiglia", "link": "mamma-ho-perso-l-aereo", "minutes": 103, "essential": true, "kids": true}, {"id": "mamma-ho-riperso-l-aereo-mi-sono-smarrito-a-new-york", "title": "Mamma ho riperso l'aereo - Mi sono smarrito a New York", "original": "Home Alone 2: Lost in New York", "year": 1992, "type": "film", "category": "Commedie per tutta la famiglia", "link": "mamma-ho-perso-l-aereo", "minutes": 120, "essential": true, "kids": true}, {"id": "s-o-s-fantasmi", "title": "S.O.S. Fantasmi", "original": "Scrooged", "year": 1988, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 101, "essential": false, "kids": false, "note": "Bill Murray in un Canto di Natale moderno."}, {"id": "un-natale-esplosivo", "title": "Un Natale esplosivo", "original": "National Lampoon's Christmas Vacation", "year": 1989, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 97, "essential": false, "kids": false, "note": "La famiglia Griswold e il Natale perfetto che va storto."}, {"id": "santa-clause", "title": "Santa Clause", "original": "The Santa Clause", "year": 1994, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 97, "essential": false, "kids": true}, {"id": "una-promessa-e-una-promessa", "title": "Una promessa è una promessa", "original": "Jingle All the Way", "year": 1996, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 89, "essential": false, "kids": true}, {"id": "il-grinch-2000", "title": "Il Grinch", "original": "How the Grinch Stole Christmas", "year": 2000, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 104, "essential": true, "kids": true, "note": "Con Jim Carrey."}, {"id": "elf", "title": "Elf", "year": 2003, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 97, "essential": true, "kids": true}, {"id": "fuga-dal-natale", "title": "Fuga dal Natale", "original": "Christmas with the Kranks", "year": 2004, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 99, "essential": false, "kids": true}, {"id": "qualcuno-salvi-il-natale", "title": "Qualcuno salvi il Natale", "original": "The Christmas Chronicles", "year": 2018, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 104, "essential": false, "kids": true}, {"id": "spirited-magia-di-natale", "title": "Spirited - Magia di Natale", "original": "Spirited", "year": 2022, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 127, "essential": false, "kids": false, "note": "Musical con Will Ferrell e Ryan Reynolds."}, {"id": "red-one", "title": "Red One", "year": 2024, "type": "film", "category": "Commedie per tutta la famiglia", "minutes": 123, "essential": false, "kids": true}, {"id": "il-canto-di-natale-di-topolino", "title": "Il canto di Natale di Topolino", "original": "Mickey's Christmas Carol", "year": 1983, "type": "film", "category": "Animazione", "minutes": 26, "essential": true, "kids": true, "note": "Mediometraggio Disney."}, {"id": "festa-in-casa-muppet", "title": "Festa in casa Muppet", "original": "The Muppet Christmas Carol", "year": 1992, "type": "film", "category": "Animazione", "minutes": 85, "essential": false, "kids": true}, {"id": "nightmare-before-christmas", "title": "Nightmare Before Christmas", "original": "The Nightmare Before Christmas", "year": 1993, "type": "film", "category": "Animazione", "minutes": 76, "essential": true, "kids": true}, {"id": "polar-express", "title": "Polar Express", "original": "The Polar Express", "year": 2004, "type": "film", "category": "Animazione", "minutes": 100, "essential": true, "kids": true}, {"id": "a-christmas-carol", "title": "A Christmas Carol", "year": 2009, "type": "film", "category": "Animazione", "minutes": 96, "essential": false, "kids": true, "note": "Di Robert Zemeckis, con Jim Carrey."}, {"id": "il-figlio-di-babbo-natale", "title": "Il figlio di Babbo Natale", "original": "Arthur Christmas", "year": 2011, "type": "film", "category": "Animazione", "minutes": 97, "essential": false, "kids": true}, {"id": "il-grinch-2018", "title": "Il Grinch", "original": "The Grinch", "year": 2018, "type": "film", "category": "Animazione", "minutes": 86, "essential": false, "kids": true, "note": "Versione animata Illumination."}, {"id": "klaus-i-segreti-del-natale", "title": "Klaus - I segreti del Natale", "original": "Klaus", "year": 2019, "type": "film", "category": "Animazione", "minutes": 96, "essential": true, "kids": true}, {"id": "quel-natale", "title": "Quel Natale", "original": "That Christmas", "year": 2024, "type": "film", "category": "Animazione", "minutes": 91, "essential": false, "kids": true, "note": "Scritto da Richard Curtis."}, {"id": "l-amore-non-va-in-vacanza", "title": "L'amore non va in vacanza", "original": "The Holiday", "year": 2006, "type": "film", "category": "Romantici", "minutes": 136, "essential": true, "kids": false}, {"id": "love-actually-l-amore-davvero", "title": "Love Actually - L'amore davvero", "original": "Love Actually", "year": 2003, "type": "film", "category": "Romantici", "minutes": 135, "essential": true, "kids": false}, {"id": "the-family-man", "title": "The Family Man", "year": 2000, "type": "film", "category": "Romantici", "minutes": 125, "essential": false, "kids": false}, {"id": "serendipity-quando-l-amore-e-magia", "title": "Serendipity - Quando l'amore è magia", "original": "Serendipity", "year": 2001, "type": "film", "category": "Romantici", "minutes": 90, "essential": false, "kids": false}, {"id": "un-principe-per-natale", "title": "Un principe per Natale", "original": "A Christmas Prince", "year": 2017, "type": "film", "category": "Romantici", "minutes": 92, "essential": false, "kids": false}, {"id": "last-christmas", "title": "Last Christmas", "year": 2019, "type": "film", "category": "Romantici", "minutes": 103, "essential": false, "kids": false}, {"id": "die-hard-trappola-di-cristallo", "title": "Die Hard - Trappola di cristallo", "original": "Die Hard", "year": 1988, "type": "film", "category": "Natale alternativo", "minutes": 132, "essential": true, "kids": false, "note": "Sì, è un film di Natale."}, {"id": "arma-letale", "title": "Arma letale", "original": "Lethal Weapon", "year": 1987, "type": "film", "category": "Natale alternativo", "minutes": 110, "essential": false, "kids": false}, {"id": "gremlins", "title": "Gremlins", "year": 1984, "type": "film", "category": "Natale alternativo", "minutes": 106, "essential": true, "kids": false}, {"id": "edward-mani-di-forbice", "title": "Edward mani di forbice", "original": "Edward Scissorhands", "year": 1990, "type": "film", "category": "Natale alternativo", "minutes": 105, "essential": false, "kids": false}, {"id": "batman-il-ritorno", "title": "Batman - Il ritorno", "original": "Batman Returns", "year": 1992, "type": "film", "category": "Natale alternativo", "minutes": 126, "essential": false, "kids": false}, {"id": "krampus-natale-non-e-sempre-natale", "title": "Krampus - Natale non è sempre Natale", "original": "Krampus", "year": 2015, "type": "film", "category": "Natale alternativo", "minutes": 98, "essential": false, "kids": false}, {"id": "una-poltrona-per-due", "title": "Una poltrona per due", "original": "Trading Places", "year": 1983, "type": "film", "category": "Natale alternativo", "minutes": 116, "essential": true, "kids": false, "note": "La Vigilia su Italia 1, da sempre."}, {"id": "babbo-bastardo", "title": "Babbo bastardo", "original": "Bad Santa", "year": 2003, "type": "film", "category": "Natale alternativo", "minutes": 92, "essential": false, "kids": false}, {"id": "violent-night", "title": "Violent Night", "year": 2022, "type": "film", "category": "Natale alternativo", "minutes": 112, "essential": false, "kids": false}, {"id": "the-holdovers-lezioni-di-vita", "title": "The Holdovers - Lezioni di vita", "original": "The Holdovers", "year": 2023, "type": "film", "category": "Natale alternativo", "minutes": 133, "essential": false, "kids": false}, {"id": "ogni-maledetto-natale", "title": "Ogni maledetto Natale", "year": 2014, "type": "film", "category": "Made in Italy", "minutes": 95, "essential": false, "kids": false, "note": "Dagli autori di Boris."}, {"id": "vacanze-di-natale-83", "title": "Vacanze di Natale '83", "year": 1983, "type": "film", "category": "Made in Italy", "link": "vacanze-di-natale", "minutes": 92, "essential": true, "kids": false, "note": "Con De Sica, Calà, Amendola e Brega: il primo vero cinepanettone."}, {"id": "vacanze-di-natale-95", "title": "Vacanze di Natale '95", "year": 1995, "type": "film", "category": "Made in Italy", "link": "vacanze-di-natale", "minutes": 95, "essential": false, "kids": false, "note": "Quello con Luke Perry"}, {"id": "vacanze-di-natale-2000", "title": "Vacanze di Natale 2000", "year": 1999, "type": "film", "category": "Made in Italy", "link": "vacanze-di-natale", "minutes": 110, "essential": false, "kids": false, "note": "Quello con Megan Gella"}, {"id": "natale-sul-nilo", "title": "Natale sul Nilo", "year": 2002, "type": "film", "category": "Made in Italy", "minutes": 103, "essential": false, "kids": false}, {"id": "natale-a-new-york", "title": "Natale a New York", "year": 2006, "type": "film", "category": "Made in Italy", "minutes": 111, "essential": false, "kids": false}, {"id": "la-banda-dei-babbi-natale", "title": "La banda dei Babbi Natale", "year": 2010, "type": "film", "category": "Made in Italy", "minutes": 100, "essential": false, "kids": false, "note": "Aldo, Giovanni e Giacomo."}, {"id": "io-sono-babbo-natale", "title": "Io sono Babbo Natale", "year": 2021, "type": "film", "category": "Made in Italy", "minutes": 98, "essential": false, "kids": false, "note": "Con Gigi Proietti e Marco Giallini."}, {"id": "la-vita-e-meravigliosa", "title": "La vita è meravigliosa", "original": "It's a Wonderful Life", "year": 1946, "type": "film", "category": "Classici intramontabili", "minutes": 130, "essential": true, "kids": false}, {"id": "miracolo-nella-34a-strada", "title": "Miracolo nella 34ª strada", "original": "Miracle on 34th Street", "year": 1947, "type": "film", "category": "Classici intramontabili", "minutes": 96, "essential": true, "kids": true}, {"id": "scrivimi-fermo-posta", "title": "Scrivimi fermo posta", "original": "The Shop Around the Corner", "year": 1940, "type": "film", "category": "Classici intramontabili", "minutes": 99, "essential": false, "kids": false}, {"id": "la-taverna-dell-allegria", "title": "La taverna dell'allegria", "original": "Holiday Inn", "year": 1942, "type": "film", "category": "Classici intramontabili", "minutes": 100, "essential": false, "kids": false, "note": "Qui nasce \"White Christmas\"."}, {"id": "la-moglie-del-vescovo", "title": "La moglie del vescovo", "original": "The Bishop's Wife", "year": 1947, "type": "film", "category": "Classici intramontabili", "minutes": 109, "essential": false, "kids": false}, {"id": "bianco-natale", "title": "Bianco Natale", "original": "White Christmas", "year": 1954, "type": "film", "category": "Classici intramontabili", "minutes": 120, "essential": false, "kids": true}, {"id": "la-piu-bella-storia-di-dickens", "title": "La più bella storia di Dickens", "original": "Scrooge", "year": 1970, "type": "film", "category": "Classici intramontabili", "minutes": 113, "essential": false, "kids": true, "note": "Musical con Albert Finney."}, {"id": "harry-potter-e-la-pietra-filosofale", "title": "Harry Potter e la pietra filosofale", "year": 2001, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 152, "essential": false, "kids": true}, {"id": "harry-potter-e-la-camera-dei-segreti", "title": "Harry Potter e la camera dei segreti", "year": 2002, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 161, "essential": false, "kids": true}, {"id": "harry-potter-e-il-prigioniero-di-azkaban", "title": "Harry Potter e il prigioniero di Azkaban", "year": 2004, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 142, "essential": false, "kids": true}, {"id": "harry-potter-e-il-calice-di-fuoco", "title": "Harry Potter e il calice di fuoco", "year": 2005, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 157, "essential": false, "kids": false}, {"id": "harry-potter-e-l-ordine-della-fenice", "title": "Harry Potter e l'Ordine della Fenice", "year": 2007, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 138, "essential": false, "kids": false}, {"id": "harry-potter-e-il-principe-mezzosangue", "title": "Harry Potter e il principe mezzosangue", "year": 2009, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 153, "essential": false, "kids": false}, {"id": "harry-potter-e-i-doni-della-morte-parte-1", "title": "Harry Potter e i Doni della Morte - Parte 1", "year": 2010, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 146, "essential": false, "kids": false}, {"id": "harry-potter-e-i-doni-della-morte-parte-2", "title": "Harry Potter e i Doni della Morte - Parte 2", "year": 2011, "type": "film", "category": "Mondi magici", "saga": "Harry Potter", "minutes": 130, "essential": false, "kids": false}, {"id": "lo-hobbit-un-viaggio-inaspettato", "title": "Lo Hobbit - Un viaggio inaspettato", "year": 2012, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 169, "essential": false, "kids": true, "note": "Versione estesa: 182 min."}, {"id": "lo-hobbit-la-desolazione-di-smaug", "title": "Lo Hobbit - La desolazione di Smaug", "year": 2013, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 161, "essential": false, "kids": false, "note": "Versione estesa: 186 min."}, {"id": "lo-hobbit-la-battaglia-delle-cinque-armate", "title": "Lo Hobbit - La battaglia delle cinque armate", "year": 2014, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 144, "essential": false, "kids": false, "note": "Versione estesa: 164 min."}, {"id": "il-signore-degli-anelli-la-compagnia-dell-anello", "title": "Il Signore degli Anelli - La Compagnia dell'Anello", "year": 2001, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 178, "essential": false, "kids": false, "note": "Versione estesa: 228 min."}, {"id": "il-signore-degli-anelli-le-due-torri", "title": "Il Signore degli Anelli - Le due torri", "year": 2002, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 179, "essential": false, "kids": false, "note": "Versione estesa: 235 min."}, {"id": "il-signore-degli-anelli-il-ritorno-del-re", "title": "Il Signore degli Anelli - Il ritorno del re", "year": 2003, "type": "film", "category": "Mondi magici", "saga": "Terra di Mezzo", "minutes": 201, "essential": false, "kids": false, "note": "Versione estesa: 263 min."}, {"id": "star-wars-episodio-i-la-minaccia-fantasma", "title": "Star Wars: Episodio I - La minaccia fantasma", "year": 1999, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 136, "essential": false, "kids": true}, {"id": "star-wars-episodio-ii-l-attacco-dei-cloni", "title": "Star Wars: Episodio II - L'attacco dei cloni", "year": 2002, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 142, "essential": false, "kids": true}, {"id": "star-wars-episodio-iii-la-vendetta-dei-sith", "title": "Star Wars: Episodio III - La vendetta dei Sith", "year": 2005, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 140, "essential": false, "kids": false}, {"id": "solo-a-star-wars-story", "title": "Solo: A Star Wars Story", "year": 2018, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 135, "essential": false, "kids": true, "note": "Spin-off."}, {"id": "rogue-one-a-star-wars-story", "title": "Rogue One: A Star Wars Story", "year": 2016, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 133, "essential": false, "kids": false, "note": "Spin-off: finisce dove inizia l'Episodio IV."}, {"id": "star-wars-episodio-iv-una-nuova-speranza", "title": "Star Wars: Episodio IV - Una nuova speranza", "year": 1977, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 121, "essential": false, "kids": true}, {"id": "star-wars-episodio-v-l-impero-colpisce-ancora", "title": "Star Wars: Episodio V - L'Impero colpisce ancora", "year": 1980, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 124, "essential": false, "kids": true}, {"id": "star-wars-episodio-vi-il-ritorno-dello-jedi", "title": "Star Wars: Episodio VI - Il ritorno dello Jedi", "year": 1983, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 131, "essential": false, "kids": true}, {"id": "star-wars-episodio-vii-il-risveglio-della-forza", "title": "Star Wars: Episodio VII - Il risveglio della Forza", "year": 2015, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 138, "essential": false, "kids": true}, {"id": "star-wars-episodio-viii-gli-ultimi-jedi", "title": "Star Wars: Episodio VIII - Gli ultimi Jedi", "year": 2017, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 152, "essential": false, "kids": true}, {"id": "star-wars-episodio-ix-l-ascesa-di-skywalker", "title": "Star Wars: Episodio IX - L'ascesa di Skywalker", "year": 2019, "type": "film", "category": "Mondi magici", "saga": "Star Wars", "minutes": 142, "essential": false, "kids": true}, {"id": "rudolph-la-renna-dal-naso-rosso", "title": "Rudolph, la renna dal naso rosso", "original": "Rudolph the Red-Nosed Reindeer", "year": 1964, "type": "serie", "category": "Speciali TV", "minutes": 47, "essential": false, "kids": true, "note": "Stop-motion Rankin/Bass."}, {"id": "un-natale-da-charlie-brown", "title": "Un Natale da Charlie Brown", "original": "A Charlie Brown Christmas", "year": 1965, "type": "serie", "category": "Speciali TV", "minutes": 25, "essential": true, "kids": true}, {"id": "il-grinch-e-la-favola-di-natale", "title": "Il Grinch e la favola di Natale!", "original": "How the Grinch Stole Christmas!", "year": 1966, "type": "serie", "category": "Speciali TV", "minutes": 26, "essential": false, "kids": true, "note": "Lo speciale animato originale, noto anche come Come il Grinch rubò il Natale."}, {"id": "il-pupazzo-di-neve", "title": "Il pupazzo di neve", "original": "The Snowman", "year": 1982, "type": "serie", "category": "Speciali TV", "minutes": 26, "essential": true, "kids": true, "note": "Senza dialoghi, con \"Walking in the Air\"."}, {"id": "shrekkati-per-le-feste", "title": "Shrekkati per le feste", "original": "Shrek the Halls", "year": 2007, "type": "serie", "category": "Speciali TV", "minutes": 22, "essential": false, "kids": true}, {"id": "guardiani-della-galassia-holiday-special", "title": "Guardiani della Galassia: Holiday Special", "original": "The Guardians of the Galaxy Holiday Special", "year": 2022, "type": "serie", "category": "Speciali TV", "minutes": 44, "essential": false, "kids": false}, {"id": "i-simpson-un-natale-da-cani", "title": "I Simpson - Un Natale da cani", "original": "Simpsons Roasting on an Open Fire", "year": 1989, "type": "serie", "category": "Episodi natalizi", "minutes": 23, "essential": true, "kids": false, "note": "Stagione 1, episodio 1: il primo episodio in assoluto."}, {"id": "mr-bean-buon-natale-mr-bean", "title": "Mr. Bean - Buon Natale Mr. Bean", "original": "Merry Christmas Mr. Bean", "year": 1992, "type": "serie", "category": "Episodi natalizi", "minutes": 25, "essential": true, "kids": true}, {"id": "friends-l-armadillo-natalizio", "title": "Friends - L'armadillo natalizio", "original": "The One with the Holiday Armadillo", "year": 2000, "type": "serie", "category": "Episodi natalizi", "minutes": 22, "essential": false, "kids": false, "note": "Stagione 7, episodio 10."}, {"id": "doctor-who-l-invasione-di-natale", "title": "Doctor Who - L'invasione di Natale", "original": "The Christmas Invasion", "year": 2005, "type": "serie", "category": "Episodi natalizi", "minutes": 60, "essential": false, "kids": false, "note": "Speciale di Natale, primo con David Tennant."}, {"id": "the-office-spirito-natalizio", "title": "The Office - Spirito natalizio", "original": "Christmas Party", "year": 2005, "type": "serie", "category": "Episodi natalizi", "minutes": 22, "essential": false, "kids": false, "note": "Stagione 2, episodio 10 (versione USA)."}, {"id": "how-i-met-your-mother-how-lily-stole-christmas", "title": "How I Met Your Mother - How Lily Stole Christmas", "year": 2006, "type": "serie", "category": "Episodi natalizi", "minutes": 22, "essential": false, "kids": false, "note": "Stagione 2, episodio 11."}, {"id": "the-big-bang-theory-the-bath-item-gift-hypothesis", "title": "The Big Bang Theory - The Bath Item Gift Hypothesis", "year": 2008, "type": "serie", "category": "Episodi natalizi", "minutes": 21, "essential": false, "kids": false, "note": "Stagione 2, episodio 11."}, {"id": "modern-family-undeck-the-halls", "title": "Modern Family - Undeck the Halls", "year": 2009, "type": "serie", "category": "Episodi natalizi", "minutes": 22, "essential": false, "kids": false, "note": "Stagione 1, episodio 10."}, {"id": "community-abed-s-uncontrollable-christmas", "title": "Community - Abed's Uncontrollable Christmas", "year": 2010, "type": "serie", "category": "Episodi natalizi", "minutes": 22, "essential": false, "kids": false, "note": "Stagione 2, episodio 11: in stop-motion."}, {"id": "black-mirror-bianco-natale", "title": "Black Mirror - Bianco Natale", "original": "White Christmas", "year": 2014, "type": "serie", "category": "Episodi natalizi", "minutes": 74, "essential": false, "kids": false, "note": "Speciale: atmosfera cupa, non per le serate in famiglia."}]}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var CFG = DATA.config, ITEMS = DATA.items;
+  var KEY = CFG.storageKey || 'xmas-v1';
+  var START_MONTH = (CFG.seasonStartMonth || 11) - 1; // 0 = gennaio
+  // Pallina di Natale: icona "christmas-ball" di Tabler Icons (https://tabler.io/icons), licenza MIT, © Paweł Kuna.
+  var BALL = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    + '<path class="ball" d="M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/>'
+    + '<path class="cap" d="M11 5l1 -2l1 2"/>'
+    + '<path class="band" d="M4.512 10.161c2.496 -1.105 4.992 -.825 7.488 .839c2.627 1.752 5.255 1.97 7.882 .653"/>'
+    + '<path class="band" d="M4.315 15.252c2.561 -1.21 5.123 -.96 7.685 .748c2.293 1.528 4.585 1.889 6.878 1.081"/></svg>';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var ICON = {
+    film: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1"/><path d="M5 2.5v11M11 2.5v11M2 6h3M2 10h3M11 6h3M11 10h3"/></svg>',
+    serie: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="13" height="9" rx="1.2"/><path d="M5.5 14.5h5M8 12v2.5"/></svg>'
+  };
+  // Icone originali per categoria (viewBox 32x32, solo tratti).
+  var SIG = {
+    'Commedie per tutta la famiglia': '<circle cx="16" cy="19" r="9"/><path d="M13 7h6v3h-6zM16 4v3M8 17c5 2 11 2 16 0"/>',
+    'Animazione': '<path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M13 6l3 3 3-3M13 26l3-3 3 3"/>',
+    'Romantici': '<path d="M16 26S5 19.5 5 12.5A5.5 5.5 0 0 1 16 10a5.5 5.5 0 0 1 11 2.5C27 19.5 16 26 16 26z"/>',
+    'Natale alternativo': '<path d="M12 28V10a4 4 0 0 1 8 0v2"/><path d="M12 14l8-3M12 19l8-3M12 24l8-3" stroke-width="1.2"/>',
+    'Made in Italy': '<path d="M7 26h18M8 26V16a8 8 0 0 1 16 0v10"/><path d="M11 13c2 1 3 3 5 3s3-2 5-3"/>',
+    'Classici intramontabili': '<rect x="12" y="13" width="8" height="15" rx="1"/><path d="M16 13V9M16 4c2 2 2 4 0 5-2-1-2-3 0-5z"/>',
+    'Mondi magici': '<path d="M6 26L20 12M20 12l2-6 2 6 6 2-6 2-2 6-2-6-6-2z"/>',
+    'Speciali TV': '<rect x="4" y="9" width="24" height="16" rx="2"/><path d="M11 4l5 5 5-5M12 29h8"/>',
+    'Episodi natalizi': '<rect x="5" y="7" width="22" height="16" rx="2"/><path d="M13 12l6 3-6 3z"/><path d="M10 27h12"/>'
+  };
+  var STAR = '<path d="M16 3l3.2 8.8L28 16l-8.8 4.2L16 29l-3.2-8.8L4 16l8.8-4.2z"/>';
+  function sigil(cat){
+    return '<svg class="sigil" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+      + (SIG[cat] || STAR) + '</svg>';
+  }
+
+  // ---- Tempo: per provare date diverse in locale, aggiungi ?now=2026-12-25 all'indirizzo ----
+  var OFFSET = 0;
+  (function(){
+    var m = /[?&]now=([^&]+)/.exec(location.search);
+    if (!m || !/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) return;
+    var s = decodeURIComponent(m[1]), t = new Date(s.length <= 10 ? s + 'T10:00:00' : s);
+    if (!isNaN(t)) OFFSET = t - Date.now();
+  })();
+  function now(){ return new Date(Date.now() + OFFSET); }
+  function dayKey(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  // La stagione Y va dal 1° novembre Y al 31 ottobre Y+1: a novembre le spunte ripartono da zero.
+  function seasonYear(d){ return d.getMonth() >= START_MONTH ? d.getFullYear() : d.getFullYear() - 1; }
+
+  // ---- Persistenza ----
+  var state = {seasons:{}, tab:'film', essOnly:false, kidsOnly:false, hideSeen:false, dayPick:null, collapsed:{}, hideInstall:false};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); for (var k in s) state[k] = s[k]; } } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+  function season(){ return String(seasonYear(now())); }
+  function checked(){ return state.seasons[season()] || {}; }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(min){ var h = Math.floor(min/60), m = min%60; return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function byId(id){ return ITEMS.filter(function(i){ return i.id === id; })[0]; }
+  function kindLabel(it){
+    if (it.type === 'film') return 'film';
+    return it.category === 'Episodi natalizi' ? 'episodio' : 'speciale TV';
+  }
+  var ESS = ITEMS.filter(function(i){ return i.essential; });
+
+  // ---- Tema: Cinema vintage / Notte stellata ----
+  // Il pulsante mostra il tema in cui si passa (la neve c'è solo su Notte stellata).
+  var THEMES = {
+    // Biglietto stilizzato, coordinato all'icona dell'app (icons/ticket-svg.svg).
+    vintage: {label:'Cinema vintage',
+      icon:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-11 12 12)"><path d="M4.5 7h15a1 1 0 0 1 1 1v2.4a1.6 1.6 0 0 0 0 3.2V16a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2.4a1.6 1.6 0 0 0 0-3.2V8a1 1 0 0 1 1-1z"/><path d="M15.5 8.5v7" stroke-dasharray="1.3 1.7"/><path d="M9 9.6l1.9 3.4H7.1z" fill="currentColor" stroke-width="1"/></g></svg>'},
+    // Cometa: icons/comet-svg.svg
+    midnight: {label:'Notte stellata',
+      icon:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M17.5 3.5L18.8 6.7L22 8L18.8 9.3L17.5 12.5L16.2 9.3L13 8L16.2 6.7L17.5 3.5Z" fill="currentColor" stroke="none"/><path d="M13.5 11.5C10.2 14.8 6.4 17.5 2.5 19.5"/><path d="M11.5 8.5C8.5 11 5.5 13 2.5 14.5" opacity="0.65"/><path d="M15.5 14.5C13 17 10 19.2 7 21" opacity="0.65"/><circle cx="9.5" cy="5.5" r="1" fill="currentColor" stroke="none"/></svg>'}
+  };
+  var themeBtn = document.getElementById('themeBtn');
+  function currentTheme(){ return document.documentElement.getAttribute('data-theme') === 'midnight' ? 'midnight' : 'vintage'; }
+  function otherTheme(){ return currentTheme() === 'midnight' ? 'vintage' : 'midnight'; }
+  function paintThemeBtn(){
+    var t = THEMES[otherTheme()];
+    themeBtn.innerHTML = t.icon + t.label;
+    themeBtn.setAttribute('aria-label', 'Passa al tema ' + t.label);
+  }
+  themeBtn.addEventListener('click', function(){ setAppTheme(otherTheme()); paintThemeBtn(); });
+  paintThemeBtn();
+
+  // ---- Countdown ----
+  document.getElementById('title').textContent = CFG.title;
+  var lastDay = null;
+  function tick(){
+    var n = now(), y = n.getFullYear();
+    var xmasDay = n.getMonth() === 11 && n.getDate() === 25;
+    var target = new Date(y, 11, 25);
+    if (n >= new Date(y, 11, 26)) target = new Date(y + 1, 11, 25);
+    document.getElementById('clock').hidden = xmasDay;
+    document.getElementById('merry').hidden = !xmasDay;
+    if (xmasDay) {
+      document.getElementById('when').textContent = 'Oggi è Natale: tempo di Essential.';
+    } else {
+      var s = Math.floor(Math.max(0, target - n) / 1000);
+      document.getElementById('cd').textContent = Math.floor(s/86400);
+      document.getElementById('ch').textContent = pad(Math.floor(s%86400/3600));
+      document.getElementById('cm').textContent = pad(Math.floor(s%3600/60));
+      document.getElementById('cs').textContent = pad(s%60);
+      document.getElementById('when').textContent = 'Natale, ' + target.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    }
+    var dk = dayKey(n);
+    if (lastDay && dk !== lastDay) render(); // a mezzanotte cambiano consiglio, piano e magari stagione
+    lastDay = dk;
+  }
+
+  // ---- Filtri ----
+  function passes(it){
+    if (state.essOnly && !it.essential) return false;
+    if (state.kidsOnly && !it.kids) return false;
+    return true;
+  }
+  function inView(it){ return it.type === state.tab && passes(it); }
+
+  // ---- Ce la fai entro Natale? ----
+  function renderPlan(){
+    var card = document.getElementById('plan'), n = now(), m = n.getMonth();
+    var inWindow = m >= START_MONTH && (m < 11 || n.getDate() <= 24);
+    card.hidden = !inWindow;
+    if (!inWindow) return;
+    var c = checked(), left = ESS.filter(function(i){ return !c[i.id]; });
+    var mins = left.reduce(function(a,i){ return a + i.minutes; }, 0);
+    var today = new Date(n.getFullYear(), m, n.getDate());
+    var days = Math.round((new Date(n.getFullYear(), 11, 24) - today) / 86400000) + 1;
+    var T = document.getElementById('planT'), P = document.getElementById('planP');
+    if (!left.length) {
+      T.textContent = 'Il Natale è salvo';
+      P.textContent = 'Hai già visto tutti i ' + ESS.length + ' Essential di quest\'anno. Da qui in poi è tutto bonus.';
+      return;
+    }
+    var perDay = Math.ceil(mins / days);
+    T.textContent = days === 1 ? 'Ultima chiamata: è la Vigilia' : 'Circa ' + fmt(perDay) + ' al giorno';
+    P.innerHTML = 'Ti restano <b>' + left.length + ' Essential</b> (' + fmt(mins) + '). '
+      + (days === 1 ? 'Oggi è l\'ultimo giorno prima di Natale.' : 'Mancano <b>' + days + ' giorni</b> alla Vigilia, oggi compreso.');
+  }
+
+  // ---- Il consiglio di oggi ----
+  function hash(s){ var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(arr, seed){
+    return arr.map(function(it){ return {it:it, k:hash(seed + it.id)}; })
+      .sort(function(a,b){ return a.k - b.k; }).map(function(x){ return x.it; });
+  }
+  function dayPick(){
+    var dk = dayKey(now());
+    if (!state.dayPick || state.dayPick.date !== dk) state.dayPick = {date:dk, film:0, serie:0};
+    var c = checked(), pool = ITEMS.filter(function(i){ return inView(i) && !c[i.id]; });
+    // Prima gli Essential non visti, poi tutto il resto; l'ordine cambia ogni giorno ma resta fisso nella giornata.
+    var ordered = shuffled(pool.filter(function(i){ return i.essential; }), dk)
+      .concat(shuffled(pool.filter(function(i){ return !i.essential; }), dk));
+    return ordered.length ? ordered[(state.dayPick[state.tab] || 0) % ordered.length] : null;
+  }
+  var picked = null;
+  function renderPick(){
+    var card = document.getElementById('pick');
+    picked = dayPick();
+    card.hidden = !picked;
+    if (!picked) return;
+    document.getElementById('pickK').textContent = state.tab === 'film' ? 'Il film di oggi' : 'Da vedere oggi';
+    document.getElementById('pickT').textContent = picked.title;
+    document.getElementById('pickM').innerHTML = ICON[picked.type] + esc(picked.year + ', ' + kindLabel(picked) + ', ' + fmt(picked.minutes))
+      + badges(picked);
+  }
+
+  function badges(it){
+    var b = '';
+    if (it.essential) b += '<span class="b ess">Essential</span>';
+    if (it.kids) b += '<span class="b kids">bimbi</span>';
+    return b ? '<span class="badges">' + b + '</span>' : '';
+  }
+
+  // ---- Lista ----
+  var list = document.getElementById('list');
+  function render(){
+    var c = checked();
+    var scope = ITEMS.filter(inView);
+    var seen = scope.filter(function(i){ return c[i.id]; });
+    var leftMin = scope.reduce(function(a,i){ return a + (c[i.id] ? 0 : i.minutes); }, 0);
+    document.getElementById('seen').textContent = seen.length;
+    document.getElementById('total').textContent = scope.length;
+    document.getElementById('unit').textContent = state.tab === 'film' ? 'film visti' : 'visti';
+    document.getElementById('fill').style.width = scope.length ? (seen.length / scope.length * 100) + '%' : '0';
+    document.getElementById('left').textContent = leftMin ? 'circa ' + fmt(leftMin) + ' rimaste' : 'Tutto visto';
+    document.getElementById('season').textContent = season();
+    document.getElementById('essSeen').textContent = ESS.filter(function(i){ return c[i.id]; }).length;
+    document.getElementById('essTotal').textContent = ESS.length;
+
+    var shown = scope.filter(function(i){ return !(state.hideSeen && c[i.id]); });
+    var cats = []; shown.forEach(function(i){ if (cats.indexOf(i.category) < 0) cats.push(i.category); });
+    var html = '';
+    cats.forEach(function(cat){
+      var g = scope.filter(function(i){ return i.category === cat; });
+      var gs = g.filter(function(i){ return c[i.id]; }).length;
+      var closed = !!state.collapsed[cat];
+      html += '<section class="group' + (gs === g.length ? ' gdone' : '') + (closed ? ' closed' : '') + '">'
+        + '<button class="ghead" type="button" data-cat="' + esc(cat) + '" aria-expanded="' + !closed + '">' + sigil(cat) + '<h2>' + esc(cat) + '</h2>' + CHEV + '</button>'
+        + '<p class="gmeta">' + gs + ' di ' + g.length + ' visti</p>';
+      if (closed) { html += '</section>'; return; }
+      var rows = shown.filter(function(i){ return i.category === cat; }), saga = null;
+      html += '<ol>';
+      rows.forEach(function(it, k){
+        if (it.saga && it.saga !== saga) {
+          saga = it.saga;
+          var sg = scope.filter(function(i){ return i.saga === saga; });
+          var ss = sg.filter(function(i){ return c[i.id]; }).length;
+          html += '</ol><h3 class="saga">' + esc(saga) + '<span>' + ss + ' di ' + sg.length + '</span></h3><ol>';
+        }
+        // Filo solo tra titoli vicini della stessa saga o dello stesso gruppo di seguiti (campo "link").
+        var key = it.saga || it.link, prev = rows[k-1], next = rows[k+1];
+        var lp = key && prev && (prev.saga || prev.link) === key, ln = key && next && (next.saga || next.link) === key;
+        var done = !!c[it.id], cls = [];
+        if (done) cls.push('done');
+        if (it.essential) cls.push('ess');
+        if (lp) cls.push('lp'); if (lp && done && c[prev.id]) cls.push('lpd');
+        if (ln) cls.push('ln'); if (ln && done && c[next.id]) cls.push('lnd');
+        html += '<li class="' + cls.join(' ') + '">'
+          + '<button class="item" id="it-' + it.id + '" data-id="' + it.id + '" aria-pressed="' + done + '">'
+          + '<span class="node">' + BALL + '</span><span class="info">'
+          + '<span class="t">' + esc(it.title) + badges(it) + '</span>'
+          + (it.original ? '<span class="o">' + esc(it.original) + '</span>' : '')
+          + '<span class="m">' + ICON[it.type] + it.year + ', ' + kindLabel(it) + ', ' + fmt(it.minutes) + '</span>'
+          + (it.note ? '<span class="note">' + esc(it.note) + '</span>' : '')
+          + '</span></button></li>';
+      });
+      html += '</ol></section>';
+    });
+    list.innerHTML = html || '<p class="empty">Niente da mostrare con questi filtri.</p>';
+    document.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.tab === state.tab); });
+    document.querySelectorAll('[data-f]').forEach(function(b){ b.setAttribute('aria-pressed', !!state[b.dataset.f]); });
+    renderPlan(); renderPick(); renderHistory();
+  }
+
+  // ---- Stagioni passate ----
+  function renderHistory(){
+    var cur = season(), years = Object.keys(state.seasons).filter(function(y){
+      return y !== cur && Object.keys(state.seasons[y]).length;
+    }).sort().reverse();
+    document.getElementById('history').hidden = !years.length;
+    document.getElementById('histList').innerHTML = years.map(function(y){
+      var c = state.seasons[y], n = Object.keys(c).length, e = ESS.filter(function(i){ return c[i.id]; }).length;
+      return '<li><b>Natale ' + y + '</b><span>' + n + (n === 1 ? ' titolo' : ' titoli') + ', ' + e + ' di ' + ESS.length + ' Essential</span></li>';
+    }).join('');
+  }
+
+  // ---- Celebrazione ----
+  var cele = document.getElementById('cele');
+  function celebrate(cat, title, text){
+    document.getElementById('celeS').innerHTML = sigil(cat);
+    document.getElementById('celeT').textContent = title;
+    document.getElementById('celeP').textContent = text;
+    var box = cele.querySelector('.cbox');
+    box.querySelectorAll('.spark').forEach(function(s){ s.remove(); });
+    for (var i = 0; i < 28; i++) {
+      var a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 100, sp = document.createElement('i');
+      sp.className = 'spark'; sp.textContent = i % 3 ? '✦' : '❄';
+      sp.style.setProperty('--x', Math.cos(a)*r + 'px'); sp.style.setProperty('--y', Math.sin(a)*r + 'px');
+      sp.style.animationDelay = (Math.random() * .15) + 's'; box.appendChild(sp);
+    }
+    cele.classList.add('on'); document.getElementById('celeB').focus();
+  }
+  function closeCele(){ cele.classList.remove('on'); }
+  document.getElementById('celeB').addEventListener('click', closeCele);
+  cele.addEventListener('click', function(e){ if (e.target === cele) closeCele(); });
+
+  // ---- Spunte ----
+  function toggle(id){
+    var y = season();
+    if (!state.seasons[y]) state.seasons[y] = {};
+    var c = state.seasons[y], adding = !c[id];
+    if (adding) c[id] = true; else delete c[id];
+    save(); render();
+    if (!adding) return;
+    var it = byId(id);
+    var all = function(arr){ return arr.every(function(i){ return c[i.id]; }); };
+    var cat = ITEMS.filter(function(i){ return i.category === it.category; });
+    var sg = it.saga ? ITEMS.filter(function(i){ return i.saga === it.saga; }) : null;
+    if (it.essential && all(ESS))
+      celebrate(it.category, 'Natale salvo!', 'Hai visto tutti i ' + ESS.length + ' Essential del ' + y + '.');
+    else if (sg && all(sg))
+      celebrate(it.category, it.saga + ': saga completata', sg.length + ' film, ' + fmt(sg.reduce(function(a,i){ return a + i.minutes; }, 0)) + ' di magia.');
+    else if (all(cat))
+      celebrate(it.category, it.category + ': completata', cat.length + ' titoli visti in questa categoria.');
+  }
+
+  // ---- Eventi ----
+  list.addEventListener('click', function(e){
+    var h = e.target.closest('.ghead');
+    if (h) {
+      var cat = h.dataset.cat;
+      if (state.collapsed[cat]) delete state.collapsed[cat]; else state.collapsed[cat] = true;
+      save(); render(); return;
+    }
+    var b = e.target.closest('.item'); if (b) toggle(b.dataset.id);
+  });
+  document.querySelector('.seg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tab]'); if (!b) return; state.tab = b.dataset.tab; save(); render();
+  });
+  document.querySelector('.chips').addEventListener('click', function(e){
+    var b = e.target.closest('[data-f]'); if (!b) return;
+    state[b.dataset.f] = !state[b.dataset.f]; save(); render();
+  });
+  document.getElementById('pickNext').addEventListener('click', function(){
+    state.dayPick[state.tab] = (state.dayPick[state.tab] || 0) + 1; save(); renderPick();
+  });
+  document.getElementById('pickSeen').addEventListener('click', function(){ if (picked) toggle(picked.id); });
+  document.getElementById('pickT').addEventListener('click', function(){
+    if (!picked) return;
+    if (state.collapsed[picked.category]) { delete state.collapsed[picked.category]; save(); render(); }
+    var el = document.getElementById('it-' + picked.id); if (!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1400);
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    if (confirm('Azzerare le spunte del Natale ' + season() + '? Le stagioni passate restano. Non si può annullare.')) {
+      delete state.seasons[season()]; save(); render();
+    }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCele(); });
+
+  // ---- Condivisione ----
+  // Su telefono apre il menu di condivisione del sistema; su computer copia il link negli appunti.
+  var toast = document.getElementById('toast'), toastT;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+  function shareUrl(){
+    if (!/^https?:$/.test(location.protocol)) return location.href;
+    return location.origin + location.pathname.replace(/index\.html$/, '');
+  }
+  function copyText(txt){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    return new Promise(function(ok, ko){
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = false; try { done = document.execCommand('copy'); } catch(e) {}
+      ta.remove(); done ? ok() : ko();
+    });
+  }
+  function copyLink(url){
+    copyText(url).then(function(){ showToast('Link copiato negli appunti'); },
+      function(){ window.prompt('Copia questo link:', url); });
+  }
+  document.getElementById('share').addEventListener('click', function(){
+    var url = shareUrl(), n = now();
+    var t = new Date(n.getFullYear(), 11, 25); if (n >= new Date(n.getFullYear(), 11, 26)) t = new Date(n.getFullYear() + 1, 11, 25);
+    var days = Math.ceil(Math.max(0, t - n) / 86400000);
+    var text = 'I grandi classici di Natale, film e serie, da spuntare uno a uno.'
+      + (days ? ' Mancano ' + days + (days === 1 ? ' giorno a Natale.' : ' giorni a Natale.') : ' Buon Natale!');
+    var touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.share) {
+      navigator.share({title: CFG.title, text: text, url: url}).catch(function(e){
+        if (!e || e.name !== 'AbortError') copyLink(url);
+      });
+    } else copyLink(url);
+  });
+
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var card = document.getElementById('install');
+  if (!standalone && !state.hideInstall) card.hidden = false;
+  document.getElementById('hideInstall').addEventListener('click', function(){ state.hideInstall = true; save(); card.hidden = true; });
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+  render(); tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
