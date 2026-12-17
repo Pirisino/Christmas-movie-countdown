@@ -526,7 +526,7 @@
       "type": "film",
       "category": "Classici intramontabili",
       "minutes": 96,
-      "essential": true,
+      "essential": false,
       "kids": true
     },
     {
@@ -537,7 +537,7 @@
       "type": "film",
       "category": "Classici intramontabili",
       "minutes": 114,
-      "essential": false,
+      "essential": true,
       "kids": true,
       "note": "Il remake con Richard Attenborough."
     },
