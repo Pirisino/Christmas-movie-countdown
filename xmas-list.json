@@ -77,7 +77,7 @@
       "minutes": 104,
       "essential": true,
       "kids": true,
-      "note": "Con Jim Carrey."
+      "note": "Iconico Jim Carrey."
     },
     {
       "id": "un-natale-esplosivo",
@@ -236,17 +236,6 @@
       "kids": true
     },
     {
-      "id": "la-bella-e-la-bestia-un-magico-natale",
-      "title": "La bella e la bestia - Un magico Natale",
-      "original": "Beauty and the Beast: The Enchanted Christmas",
-      "year": 1997,
-      "type": "film",
-      "category": "Animazione",
-      "minutes": 72,
-      "essential": false,
-      "kids": true
-    },
-    {
       "id": "topolino-e-la-magia-del-natale",
       "title": "Topolino e la magia del Natale",
       "original": "Mickey's Once Upon a Christmas",
@@ -256,17 +245,6 @@
       "minutes": 66,
       "essential": false,
       "kids": true
-    },
-    {
-      "id": "tokyo-godfathers",
-      "title": "Tokyo Godfathers",
-      "year": 2003,
-      "type": "film",
-      "category": "Animazione",
-      "minutes": 92,
-      "essential": false,
-      "kids": false,
-      "note": "Di Satoshi Kon."
     },
     {
       "id": "polar-express",
@@ -336,6 +314,17 @@
       "kids": true
     },
     {
+      "id": "tokyo-godfathers",
+      "title": "Tokyo Godfathers",
+      "year": 2003,
+      "type": "film",
+      "category": "Animazione",
+      "minutes": 92,
+      "essential": false,
+      "kids": false,
+      "note": "Di Satoshi Kon."
+    },
+    {
       "id": "quel-natale",
       "title": "Quel Natale",
       "original": "That Christmas",
@@ -381,17 +370,6 @@
       "kids": false
     },
     {
-      "id": "un-amore-tutto-suo",
-      "title": "Un amore tutto suo",
-      "original": "While You Were Sleeping",
-      "year": 1995,
-      "type": "film",
-      "category": "Romantici",
-      "minutes": 103,
-      "essential": false,
-      "kids": false
-    },
-    {
       "id": "c-e-posta-per-te",
       "title": "C'è posta per te",
       "original": "You've Got Mail",
@@ -402,6 +380,28 @@
       "essential": false,
       "kids": false,
       "note": "Rivisitazione moderna di Scrivimi fermo posta (1940)."
+    },
+    {
+      "id": "il-diario-di-bridget-jones",
+      "title": "Il diario di Bridget Jones",
+      "original": "Bridget Jones's Diary",
+      "year": 2001,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 97,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "un-amore-tutto-suo",
+      "title": "Un amore tutto suo",
+      "original": "While You Were Sleeping",
+      "year": 1995,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 103,
+      "essential": false,
+      "kids": false
     },
     {
       "id": "the-family-man",
@@ -421,17 +421,6 @@
       "type": "film",
       "category": "Romantici",
       "minutes": 90,
-      "essential": false,
-      "kids": false
-    },
-    {
-      "id": "il-diario-di-bridget-jones",
-      "title": "Il diario di Bridget Jones",
-      "original": "Bridget Jones's Diary",
-      "year": 2001,
-      "type": "film",
-      "category": "Romantici",
-      "minutes": 97,
       "essential": false,
       "kids": false
     },
@@ -652,7 +641,7 @@
       "type": "film",
       "category": "Made in Italy",
       "minutes": 95,
-      "essential": false,
+      "essential": true,
       "kids": false,
       "note": "Dagli autori di Boris."
     },
@@ -971,7 +960,7 @@
       "category": "Mondi magici",
       "saga": "Harry Potter",
       "minutes": 152,
-      "essential": false,
+      "essential": true,
       "kids": true
     },
     {
