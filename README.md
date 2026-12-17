@@ -9,11 +9,11 @@ Funziona su telefono e computer, si installa sulla schermata Home come un'app e 
 ## Cosa fa
 
 - **Countdown**: giorni, ore, minuti e secondi a Natale. Il 25 dicembre mostra "Buon Natale!"; dal 26 conta verso il Natale successivo.
-- **138 titoli in due schede separate**:
-  - *Film* (110), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
+- **137 titoli in due schede separate**:
+  - *Film* (109), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
   - *Serie TV & Speciali* (28): Speciali TV, Episodi natalizi di serie famose e Serie TV ambientate a Natale (miniserie o prima stagione).
 - **Badge**:
-  - `Essential`: va visto almeno una volta l'anno. Sono 22.
+  - `Essential`: va visto almeno una volta l'anno. Sono 24.
   - `bimbi`: adatto ai più piccoli.
 - **Categorie richiudibili**: un tocco sul titolo di una categoria la chiude o la riapre. La scelta resta salvata.
 - **Palline di Natale**: ogni titolo visto si accende come una pallina. Un filo unisce solo i titoli collegati: i film della stessa saga e i seguiti (es. i due *Mamma ho perso l'aereo*, i *Vacanze di Natale*, i remake come *Miracolo nella 34ª strada*).
@@ -158,6 +158,41 @@ Le spunte messe in queste prove restano salvate nel browser come quelle vere.
 - A ogni modifica della lista o del codice, incrementa `VERSION` in `sw.js`.
 - Non cambiare mai gli `id` delle voci né `storageKey`.
 - Per gli episodi di How I Met Your Mother, The Big Bang Theory, Modern Family e Community non è stato trovato un titolo italiano confermato: sono indicati con il titolo originale.
+
+## Proposte da implementare
+
+### Calendario dell'Avvento
+
+Una pagina animata in stile calendario dell'Avvento: 25 caselle, dal 1° al 25 dicembre. Dietro ogni casella c'è un Essential da vedere quel giorno.
+
+**Come funziona**
+- Ogni casella si apre solo dal suo giorno in poi. I giorni passati restano apribili; quelli futuri sono chiusi e, se li tocchi, tremano appena.
+- Dentro la casella aperta compaiono titolo, anno, durata, badge e nota, con il pulsante "Visto". La spunta è la stessa della lista: segnarlo qui lo segna anche lì, nella stagione corrente.
+- Le caselle già aperte restano aperte dopo un reload. Si salvano per stagione nello stato esistente, per esempio `advent: {"2026": [1, 2, 3]}` dentro `xmas-v1`, senza cambiare `storageKey`.
+- La data viene dalla stessa logica del countdown, quindi `?now=2026-12-05` funziona anche qui per le prove in locale.
+- Fuori da dicembre la pagina mostra il calendario chiuso con il conto alla rovescia al 1° dicembre. A gennaio mostra quello della stagione appena finita.
+
+**Quale Essential in quale giorno**
+- L'abbinamento è fisso per tutta la stagione e si ricava dall'anno con lo stesso hash del Film del giorno. Ogni anno l'ordine cambia, ma resta lo stesso per tutto il mese.
+- Alcuni vincoli da rispettare:
+  - *Una poltrona per due* il 24, perché la Vigilia passa su Italia 1;
+  - i film più lunghi, sopra le 2 ore, nei weekend;
+  - gli speciali brevi, come *Charlie Brown* e *Il pupazzo di neve*, nei giorni feriali.
+- **Da decidere:** gli Essential oggi sono 24, le caselle 25. Le strade possibili sono tre: promuovere un altro titolo a Essential; riempire la casella mancante con un titolo non Essential scelto a caso; fare del 25 una casella speciale, con "Buon Natale!" e il riepilogo della stagione.
+
+**Grafica e animazioni**
+- Griglia irregolare, con caselle di dimensioni diverse come nei calendari di carta. Il 24 e il 25 sono più grandi.
+- I numeri sono nel font display dell'app. La carta e i colori seguono il tema: carta avorio e oro con le luci calde in *Cinema vintage*, blu notte con la neve in *Notte stellata*.
+- Apertura con uno sportello in 3D, che ruota sul cardine con `perspective` e `rotateY`, un'ombra che si allunga e le scintille della celebrazione già esistente.
+- La casella di oggi brilla piano per farsi trovare. Quelle aperte e già viste mostrano la pallina accesa.
+- Con `prefers-reduced-motion` lo sportello non ruota: la casella si apre con una dissolvenza.
+- Ogni casella è un pulsante con `aria-label`, per esempio "5 dicembre, chiusa fino a sabato", ed è navigabile da tastiera.
+
+**Dove metterla**
+- Ci sono due strade:
+  - una schermata a tutto schermo dentro `index.html`, aperta da un pulsante nell'header: resta un file unico e funziona offline senza altro;
+  - una pagina separata `avvento.html`: in questo caso la lista va spostata in un file condiviso, e la pagina va aggiunta alla `SHELL` di `sw.js`.
+- In entrambi i casi va incrementata `VERSION` in `sw.js`.
 
 ---
 
