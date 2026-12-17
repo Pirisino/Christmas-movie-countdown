@@ -147,11 +147,7 @@ Le spunte messe in queste prove restano salvate nel browser come quelle vere.
 2. *Add file* → *Upload files*: carica tutti i file e la cartella `icons/` nella radice.
 3. *Settings* → *Pages* → *Source*: "Deploy from a branch", branch `main`, cartella `/ (root)`. Salva.
 4. Dopo 1-2 minuti il sito è su `https://TUOUTENTE.github.io/NOME-REPOSITORY/`.
-5. Per avere l'anteprima del link nelle chat, aggiungi in `index.html`, vicino agli altri meta `og:`:
-   ```html
-   <meta property="og:url" content="https://TUOUTENTE.github.io/NOME-REPOSITORY/">
-   <meta property="og:image" content="https://TUOUTENTE.github.io/NOME-REPOSITORY/icons/icon-512.png">
-   ```
+5. L'anteprima del link nelle chat usa `og:url` e `og:image` in `index.html`, già impostati su `https://pirisino.github.io/christmas-countdown/`. Se il sito cambia indirizzo, aggiornali.
 
 ## Aggiornamenti
 
