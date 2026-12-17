@@ -9,14 +9,14 @@ Funziona su telefono e computer, si installa sulla schermata Home come un'app e 
 ## Cosa fa
 
 - **Countdown**: giorni, ore, minuti e secondi a Natale. Il 25 dicembre mostra "Buon Natale!"; dal 26 conta verso il Natale successivo.
-- **95 titoli in due schede separate**:
-  - *Film* (79), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
-  - *Serie TV & Speciali* (16): Speciali TV ed Episodi natalizi di serie famose.
+- **138 titoli in due schede separate**:
+  - *Film* (110), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
+  - *Serie TV & Speciali* (28): Speciali TV, Episodi natalizi di serie famose e Serie TV ambientate a Natale (miniserie o prima stagione).
 - **Badge**:
-  - `Essential`: va visto almeno una volta l'anno. Sono 20.
+  - `Essential`: va visto almeno una volta l'anno. Sono 22.
   - `bimbi`: adatto ai più piccoli.
 - **Categorie richiudibili**: un tocco sul titolo di una categoria la chiude o la riapre. La scelta resta salvata.
-- **Palline di Natale**: ogni titolo visto si accende come una pallina. Un filo unisce solo i titoli collegati: i film della stessa saga e i seguiti (es. i due *Mamma ho perso l'aereo*, i *Vacanze di Natale*).
+- **Palline di Natale**: ogni titolo visto si accende come una pallina. Un filo unisce solo i titoli collegati: i film della stessa saga e i seguiti (es. i due *Mamma ho perso l'aereo*, i *Vacanze di Natale*, i remake come *Miracolo nella 34ª strada*).
 - **Filtri**: *Essentials*, *Per bambini*, *Nascondi visti*. Si possono combinare.
 - **Ce la fai entro Natale?**: calcola quanti minuti al giorno servono per vedere tutti gli Essential che mancano entro la Vigilia. Compare dal 1° novembre al 24 dicembre.
 - **Il consiglio di oggi**: un titolo non ancora visto della scheda aperta, prima tra gli Essential e poi tra gli altri. Resta lo stesso per tutta la giornata; *Un altro* passa al successivo, *Segna come visto* lo spunta.

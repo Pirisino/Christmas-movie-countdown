@@ -31,6 +31,31 @@
       "kids": true
     },
     {
+      "id": "willy-wonka-e-la-fabbrica-di-cioccolato",
+      "title": "Willy Wonka e la fabbrica di cioccolato",
+      "original": "Willy Wonka & the Chocolate Factory",
+      "year": 1971,
+      "type": "film",
+      "category": "Commedie per tutta la famiglia",
+      "link": "fabbrica-di-cioccolato",
+      "minutes": 100,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "la-fabbrica-di-cioccolato",
+      "title": "La fabbrica di cioccolato",
+      "original": "Charlie and the Chocolate Factory",
+      "year": 2005,
+      "type": "film",
+      "category": "Commedie per tutta la famiglia",
+      "link": "fabbrica-di-cioccolato",
+      "minutes": 115,
+      "essential": false,
+      "kids": true,
+      "note": "La versione di Tim Burton, con Johnny Depp."
+    },
+    {
       "id": "s-o-s-fantasmi",
       "title": "S.O.S. Fantasmi",
       "original": "Scrooged",
@@ -65,6 +90,17 @@
       "essential": false,
       "kids": false,
       "note": "La famiglia Griswold e il Natale perfetto che va storto."
+    },
+    {
+      "id": "hook-capitan-uncino",
+      "title": "Hook - Capitan Uncino",
+      "original": "Hook",
+      "year": 1991,
+      "type": "film",
+      "category": "Commedie per tutta la famiglia",
+      "minutes": 142,
+      "essential": false,
+      "kids": true
     },
     {
       "id": "santa-clause",
@@ -106,6 +142,28 @@
       "type": "film",
       "category": "Commedie per tutta la famiglia",
       "minutes": 99,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "conciati-per-le-feste",
+      "title": "Conciati per le feste",
+      "original": "Deck the Halls",
+      "year": 2006,
+      "type": "film",
+      "category": "Commedie per tutta la famiglia",
+      "minutes": 93,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "l-uomo-che-invento-il-natale",
+      "title": "L'uomo che inventò il Natale",
+      "original": "The Man Who Invented Christmas",
+      "year": 2017,
+      "type": "film",
+      "category": "Commedie per tutta la famiglia",
+      "minutes": 104,
       "essential": false,
       "kids": true
     },
@@ -152,7 +210,7 @@
       "minutes": 26,
       "essential": true,
       "kids": true,
-      "note": "Mediometraggio Disney."
+      "note": "Il corto Disney di Natale per eccellenza."
     },
     {
       "id": "festa-in-casa-muppet",
@@ -162,8 +220,9 @@
       "type": "film",
       "category": "Animazione",
       "minutes": 85,
-      "essential": false,
-      "kids": true
+      "essential": true,
+      "kids": true,
+      "note": "Michael Caine regala uno Scrooge memorabile."
     },
     {
       "id": "nightmare-before-christmas",
@@ -175,6 +234,39 @@
       "minutes": 76,
       "essential": true,
       "kids": true
+    },
+    {
+      "id": "la-bella-e-la-bestia-un-magico-natale",
+      "title": "La bella e la bestia - Un magico Natale",
+      "original": "Beauty and the Beast: The Enchanted Christmas",
+      "year": 1997,
+      "type": "film",
+      "category": "Animazione",
+      "minutes": 72,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "topolino-e-la-magia-del-natale",
+      "title": "Topolino e la magia del Natale",
+      "original": "Mickey's Once Upon a Christmas",
+      "year": 1999,
+      "type": "film",
+      "category": "Animazione",
+      "minutes": 66,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "tokyo-godfathers",
+      "title": "Tokyo Godfathers",
+      "year": 2003,
+      "type": "film",
+      "category": "Animazione",
+      "minutes": 92,
+      "essential": false,
+      "kids": false,
+      "note": "Di Satoshi Kon."
     },
     {
       "id": "polar-express",
@@ -196,13 +288,24 @@
       "minutes": 96,
       "essential": false,
       "kids": true,
-      "note": "Di Robert Zemeckis, con Jim Carrey."
+      "note": "Il remake animato con Jim Carrey nei panni di Scrooge."
     },
     {
       "id": "il-figlio-di-babbo-natale",
       "title": "Il figlio di Babbo Natale",
       "original": "Arthur Christmas",
       "year": 2011,
+      "type": "film",
+      "category": "Animazione",
+      "minutes": 97,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "le-5-leggende",
+      "title": "Le 5 leggende",
+      "original": "Rise of the Guardians",
+      "year": 2012,
       "type": "film",
       "category": "Animazione",
       "minutes": 97,
@@ -267,6 +370,40 @@
       "kids": false
     },
     {
+      "id": "harry-ti-presento-sally",
+      "title": "Harry, ti presento Sally...",
+      "original": "When Harry Met Sally...",
+      "year": 1989,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 95,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "un-amore-tutto-suo",
+      "title": "Un amore tutto suo",
+      "original": "While You Were Sleeping",
+      "year": 1995,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 103,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "c-e-posta-per-te",
+      "title": "C'è posta per te",
+      "original": "You've Got Mail",
+      "year": 1998,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 119,
+      "essential": false,
+      "kids": false,
+      "note": "Rivisitazione moderna di Scrivimi fermo posta (1940)."
+    },
+    {
       "id": "the-family-man",
       "title": "The Family Man",
       "year": 2000,
@@ -284,6 +421,17 @@
       "type": "film",
       "category": "Romantici",
       "minutes": 90,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "il-diario-di-bridget-jones",
+      "title": "Il diario di Bridget Jones",
+      "original": "Bridget Jones's Diary",
+      "year": 2001,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 97,
       "essential": false,
       "kids": false
     },
@@ -315,10 +463,23 @@
       "year": 1988,
       "type": "film",
       "category": "Natale alternativo",
+      "link": "die-hard",
       "minutes": 132,
       "essential": true,
       "kids": false,
       "note": "Sì, è un film di Natale."
+    },
+    {
+      "id": "die-hard-2-58-minuti-per-morire",
+      "title": "Die Hard 2 - 58 minuti per morire",
+      "original": "Die Hard 2",
+      "year": 1990,
+      "type": "film",
+      "category": "Natale alternativo",
+      "link": "die-hard",
+      "minutes": 124,
+      "essential": false,
+      "kids": false
     },
     {
       "id": "arma-letale",
@@ -340,6 +501,28 @@
       "minutes": 106,
       "essential": true,
       "kids": false
+    },
+    {
+      "id": "la-storia-infinita",
+      "title": "La storia infinita",
+      "original": "The NeverEnding Story",
+      "year": 1984,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 94,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "i-goonies",
+      "title": "I Goonies",
+      "original": "The Goonies",
+      "year": 1985,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 114,
+      "essential": false,
+      "kids": true
     },
     {
       "id": "edward-mani-di-forbice",
@@ -387,6 +570,17 @@
       "note": "La Vigilia su Italia 1, da sempre."
     },
     {
+      "id": "eyes-wide-shut",
+      "title": "Eyes Wide Shut",
+      "year": 1999,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 159,
+      "essential": false,
+      "kids": false,
+      "note": "Di Stanley Kubrick."
+    },
+    {
       "id": "babbo-bastardo",
       "title": "Babbo bastardo",
       "original": "Bad Santa",
@@ -394,6 +588,39 @@
       "type": "film",
       "category": "Natale alternativo",
       "minutes": 92,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "carol",
+      "title": "Carol",
+      "year": 2015,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 118,
+      "essential": false,
+      "kids": false,
+      "note": "New York natalizia anni '50; ottima anche tra i Romantici."
+    },
+    {
+      "id": "sballati-per-le-feste",
+      "title": "Sballati per le feste!",
+      "original": "The Night Before",
+      "year": 2015,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 101,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "la-festa-prima-delle-feste",
+      "title": "La festa prima delle feste",
+      "original": "Office Christmas Party",
+      "year": 2016,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 105,
       "essential": false,
       "kids": false
     },
@@ -451,7 +678,7 @@
       "minutes": 95,
       "essential": false,
       "kids": false,
-      "note": "Quello con Luke Perry"
+      "note": "Quello con Luke Perry."
     },
     {
       "id": "vacanze-di-natale-2000",
@@ -463,7 +690,29 @@
       "minutes": 110,
       "essential": false,
       "kids": false,
-      "note": "Quello con Megan Gella"
+      "note": "Quello con Megan Gella."
+    },
+    {
+      "id": "regalo-di-natale",
+      "title": "Regalo di Natale",
+      "year": 1986,
+      "type": "film",
+      "category": "Made in Italy",
+      "minutes": 101,
+      "essential": false,
+      "kids": false,
+      "note": "Di Pupi Avati: una partita a poker nella notte di Natale."
+    },
+    {
+      "id": "parenti-serpenti",
+      "title": "Parenti serpenti",
+      "year": 1992,
+      "type": "film",
+      "category": "Made in Italy",
+      "minutes": 105,
+      "essential": true,
+      "kids": false,
+      "note": "Di Mario Monicelli."
     },
     {
       "id": "natale-sul-nilo",
@@ -497,6 +746,26 @@
       "note": "Aldo, Giovanni e Giacomo."
     },
     {
+      "id": "il-peggior-natale-della-mia-vita",
+      "title": "Il peggior Natale della mia vita",
+      "year": 2012,
+      "type": "film",
+      "category": "Made in Italy",
+      "minutes": 91,
+      "essential": false,
+      "kids": false
+    },
+    {
+      "id": "indovina-chi-viene-a-natale",
+      "title": "Indovina chi viene a Natale?",
+      "year": 2013,
+      "type": "film",
+      "category": "Made in Italy",
+      "minutes": 94,
+      "essential": false,
+      "kids": false
+    },
+    {
       "id": "io-sono-babbo-natale",
       "title": "Io sono Babbo Natale",
       "year": 2021,
@@ -527,7 +796,8 @@
       "category": "Classici intramontabili",
       "minutes": 96,
       "essential": false,
-      "kids": true
+      "kids": true,
+      "link": "miracolo-34a-strada"
     },
     {
       "id": "miracolo-nella-34a-strada-1994",
@@ -539,7 +809,8 @@
       "minutes": 114,
       "essential": true,
       "kids": true,
-      "note": "Il remake con Richard Attenborough."
+      "note": "Il remake con Richard Attenborough.",
+      "link": "miracolo-34a-strada"
     },
     {
       "id": "scrivimi-fermo-posta",
@@ -573,7 +844,33 @@
       "category": "Classici intramontabili",
       "minutes": 109,
       "essential": false,
-      "kids": false
+      "kids": false,
+      "link": "moglie-del-vescovo"
+    },
+    {
+      "id": "uno-sguardo-dal-cielo",
+      "title": "Uno sguardo dal cielo",
+      "original": "The Preacher's Wife",
+      "year": 1996,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 123,
+      "essential": false,
+      "kids": true,
+      "note": "Con Denzel Washington e Whitney Houston; remake di La moglie del vescovo (1947).",
+      "link": "moglie-del-vescovo"
+    },
+    {
+      "id": "lo-schiavo-dell-oro",
+      "title": "Lo schiavo dell'oro",
+      "original": "Scrooge",
+      "year": 1951,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 86,
+      "essential": false,
+      "kids": true,
+      "note": "Con Alastair Sim: per molti lo Scrooge definitivo."
     },
     {
       "id": "bianco-natale",
@@ -597,6 +894,63 @@
       "essential": false,
       "kids": true,
       "note": "Musical con Albert Finney."
+    },
+    {
+      "id": "il-piccolo-lord",
+      "title": "Il piccolo Lord",
+      "original": "Little Lord Fauntleroy",
+      "year": 1980,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 103,
+      "essential": false,
+      "kids": true,
+      "note": "Rito fisso della TV natalizia italiana."
+    },
+    {
+      "id": "una-storia-di-natale",
+      "title": "Una storia di Natale",
+      "original": "A Christmas Story",
+      "year": 1983,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 93,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "a-christmas-carol-1984",
+      "title": "A Christmas Carol",
+      "year": 1984,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 101,
+      "essential": false,
+      "kids": true,
+      "note": "Film TV con George C. Scott."
+    },
+    {
+      "id": "la-renna",
+      "title": "La renna",
+      "original": "Prancer",
+      "year": 1989,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 103,
+      "essential": false,
+      "kids": true
+    },
+    {
+      "id": "piccole-donne-1994",
+      "title": "Piccole donne",
+      "original": "Little Women",
+      "year": 1994,
+      "type": "film",
+      "category": "Classici intramontabili",
+      "minutes": 115,
+      "essential": false,
+      "kids": true,
+      "note": "Con Winona Ryder. Alternativa moderna: il film del 2019 di Greta Gerwig (~135 min)."
     },
     {
       "id": "jack-frost",
@@ -951,6 +1305,17 @@
       "kids": true
     },
     {
+      "id": "robin-robin",
+      "title": "Robin Robin",
+      "year": 2021,
+      "type": "serie",
+      "category": "Speciali TV",
+      "minutes": 32,
+      "essential": false,
+      "kids": true,
+      "note": "Corto stop-motion Aardman."
+    },
+    {
       "id": "guardiani-della-galassia-holiday-special",
       "title": "Guardiani della Galassia: Holiday Special",
       "original": "The Guardians of the Galaxy Holiday Special",
@@ -985,6 +1350,28 @@
       "kids": true
     },
     {
+      "id": "seinfeld-the-strike",
+      "title": "Seinfeld - The Strike",
+      "year": 1997,
+      "type": "serie",
+      "category": "Episodi natalizi",
+      "minutes": 22,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 9, episodio 10: l'episodio del Festivus."
+    },
+    {
+      "id": "futurama-xmas-story",
+      "title": "Futurama - Xmas Story",
+      "year": 1999,
+      "type": "serie",
+      "category": "Episodi natalizi",
+      "minutes": 22,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 2, episodio 4."
+    },
+    {
       "id": "friends-l-armadillo-natalizio",
       "title": "Friends - L'armadillo natalizio",
       "original": "The One with the Holiday Armadillo",
@@ -995,6 +1382,18 @@
       "essential": false,
       "kids": false,
       "note": "Stagione 7, episodio 10."
+    },
+    {
+      "id": "scrubs-il-mio-gesu-personale",
+      "title": "Scrubs - Il mio Gesù personale",
+      "original": "My Own Personal Jesus",
+      "year": 2001,
+      "type": "serie",
+      "category": "Episodi natalizi",
+      "minutes": 22,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 1, episodio 11."
     },
     {
       "id": "doctor-who-l-invasione-di-natale",
@@ -1075,6 +1474,96 @@
       "essential": false,
       "kids": false,
       "note": "Speciale: atmosfera cupa, non per le serate in famiglia."
+    },
+    {
+      "id": "ted-lasso-carol-of-the-bells",
+      "title": "Ted Lasso - Carol of the Bells",
+      "year": 2021,
+      "type": "serie",
+      "category": "Episodi natalizi",
+      "minutes": 31,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 2, episodio 4."
+    },
+    {
+      "id": "the-bear-pesci",
+      "title": "The Bear - Pesci",
+      "original": "Fishes",
+      "year": 2023,
+      "type": "serie",
+      "category": "Episodi natalizi",
+      "minutes": 66,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 2, episodio 6."
+    },
+    {
+      "id": "a-christmas-carol-2019",
+      "title": "A Christmas Carol",
+      "year": 2019,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 180,
+      "essential": false,
+      "kids": false,
+      "note": "Miniserie dark BBC/FX (3 episodi) con Guy Pearce; per un pubblico adulto."
+    },
+    {
+      "id": "dash-and-lily",
+      "title": "Dash & Lily",
+      "year": 2020,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 208,
+      "essential": false,
+      "kids": false,
+      "note": "Miniserie Netflix (8 episodi da ~26 min)."
+    },
+    {
+      "id": "hawkeye",
+      "title": "Hawkeye",
+      "year": 2021,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 278,
+      "essential": false,
+      "kids": false,
+      "note": "Miniserie Disney+ (6 episodi, ~4h 38min totali)."
+    },
+    {
+      "id": "odio-il-natale",
+      "title": "Odio il Natale",
+      "year": 2022,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 180,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 1 (6 episodi da ~30 min)."
+    },
+    {
+      "id": "nuovo-santa-clause-cercasi",
+      "title": "Nuovo Santa Clause cercasi",
+      "original": "The Santa Clauses",
+      "year": 2022,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 198,
+      "essential": false,
+      "kids": true,
+      "note": "Stagione 1 Disney+ (6 episodi da ~33 min). Tim Allen torna nei panni di Babbo Natale."
+    },
+    {
+      "id": "black-doves",
+      "title": "Black Doves",
+      "year": 2024,
+      "type": "serie",
+      "category": "Serie TV",
+      "minutes": 326,
+      "essential": false,
+      "kids": false,
+      "note": "Stagione 1 Netflix (6 episodi da 52–56 min). Thriller ambientato a Londra sotto Natale."
     }
   ]
 }
