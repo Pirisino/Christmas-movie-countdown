@@ -79,7 +79,7 @@ Le spunte restano: sono legate agli `id` dei titoli, che non cambiano con gli ag
 | `index.html` | L'app intera: grafica, logica e lista dei titoli (inclusa nel tag `<script id="data">`) |
 | `xmas-list.json` | La lista sorgente, leggibile e facile da modificare |
 | `manifest.webmanifest` | Nome, colori e icone per l'installazione come app |
-| `icons/` | `ticket-svg.svg` è l'icona dell'app (il biglietto): i PNG (192, 512, Apple touch icon) sono generati da lei; la maskable per Android usa lo stesso disegno ridotto all'80%. `comet-svg.svg` è l'icona del pulsante "Notte stellata"; `xmasball-svg.svg` è un'icona alternativa, al momento non usata |
+| `icons/` | `ticket-svg.svg` è l'icona dell'app (il biglietto): i PNG (192, 512, Apple touch icon) sono generati da lei; la maskable per Android usa lo stesso disegno ridotto all'80%. Lo stesso biglietto, senza sfondo, è disegnato nell'header di `index.html`. `comet-svg.svg` è l'icona del pulsante "Notte stellata"; `xmasball-svg.svg` è un'icona alternativa, al momento non usata |
 | `sw.js` | Service worker: tiene una copia in cache per l'uso offline |
 
 Non c'è nessuna build e nessuna dipendenza: sono file statici.
