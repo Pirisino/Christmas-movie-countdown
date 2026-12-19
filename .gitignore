@@ -1,0 +1,3 @@
+# Token TMDB per gli script in locale: non deve mai finire nel repository, che è pubblico.
+.env
+__pycache__/

@@ -1,0 +1,36 @@
+# Pubblica il sito su GitHub Pages. Richiede Settings → Pages → Source: "GitHub Actions".
+# Parte a ogni push su main, a mano da Actions e dopo ogni aggiornamento della disponibilità.
+# Non ha uno schedule, così GitHub non lo sospende mai per inattività.
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Sempre l'ultima versione di main: include anche il commit appena fatto da "Aggiorna disponibilità".
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

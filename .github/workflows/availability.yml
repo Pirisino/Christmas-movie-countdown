@@ -1,0 +1,53 @@
+# Aggiorna availability.json con i dati di TMDB (fonte JustWatch). Se qualcosa è cambiato fa il commit
+# come github-actions[bot], con le variazioni nel messaggio, e ripubblica il sito.
+# Richiede il secret TMDB_TOKEN (Settings → Secrets and variables → Actions).
+name: Aggiorna disponibilità
+
+on:
+  schedule:
+    - cron: '23 4 * 11,12 *'  # ogni giorno a novembre e dicembre (05:23 in Italia)
+    - cron: '23 4 * 1-10 1'   # ogni lunedì da gennaio a ottobre
+  workflow_dispatch:
+
+concurrency:
+  group: availability
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Scarica la disponibilità da TMDB
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: python3 scripts/availability.py update --message "$RUNNER_TEMP/commit-message.txt"
+      - name: Commit, se è cambiato qualcosa
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- availability.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add availability.json
+          git commit --file "$RUNNER_TEMP/commit-message.txt"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

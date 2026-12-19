@@ -1,0 +1,23 @@
+{
+  "country": "IT",
+  "language": "it-IT",
+  "types": ["flatrate", "free", "rent", "buy"],
+  "providers": [
+    {"name": "Netflix", "ids": [8]},
+    {"name": "Prime Video", "ids": [119, 2100, 10]},
+    {"name": "Disney+", "ids": [337]},
+    {"name": "HBO Max", "ids": [1899, 1825]},
+    {"name": "NOW", "ids": [39]},
+    {"name": "Sky Go", "ids": [29]},
+    {"name": "Apple TV", "ids": [350, 2, 2243]},
+    {"name": "Paramount+", "ids": [531, 582, 1853]},
+    {"name": "TimVision", "ids": [109]},
+    {"name": "Infinity+", "ids": [110]},
+    {"name": "Mediaset Infinity", "ids": [359]},
+    {"name": "RaiPlay", "ids": [222]},
+    {"name": "Pluto TV", "ids": [300]},
+    {"name": "Rakuten TV", "ids": [35]},
+    {"name": "Chili", "ids": [40]}
+  ],
+  "others": "hide"
+}
