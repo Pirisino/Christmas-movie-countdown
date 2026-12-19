@@ -425,6 +425,18 @@
       "kids": false
     },
     {
+      "id": "la-rivolta-delle-ex",
+      "title": "La rivolta delle ex",
+      "original": "Ghosts of Girlfriends Past",
+      "year": 2009,
+      "type": "film",
+      "category": "Romantici",
+      "minutes": 100,
+      "essential": false,
+      "kids": false,
+      "note": "Il Canto di Natale in chiave rom-com, con Matthew McConaughey."
+    },
+    {
       "id": "un-principe-per-natale",
       "title": "Un principe per Natale",
       "original": "A Christmas Prince",
@@ -492,6 +504,18 @@
       "kids": false
     },
     {
+      "id": "ghostbusters",
+      "title": "Ghostbusters - Acchiappafantasmi",
+      "original": "Ghostbusters",
+      "year": 1984,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 105,
+      "essential": false,
+      "kids": true,
+      "note": "Il sequel del 1989 è ambientato proprio tra Natale e Capodanno."
+    },
+    {
       "id": "la-storia-infinita",
       "title": "La storia infinita",
       "original": "The NeverEnding Story",
@@ -534,6 +558,18 @@
       "minutes": 126,
       "essential": false,
       "kids": false
+    },
+    {
+      "id": "ricomincio-da-capo",
+      "title": "Ricomincio da capo",
+      "original": "Groundhog Day",
+      "year": 1993,
+      "type": "film",
+      "category": "Natale alternativo",
+      "minutes": 101,
+      "essential": false,
+      "kids": true,
+      "note": "Bill Murray intrappolato nello stesso giorno d'inverno."
     },
     {
       "id": "krampus-natale-non-e-sempre-natale",
@@ -699,9 +735,20 @@
       "type": "film",
       "category": "Made in Italy",
       "minutes": 105,
-      "essential": true,
+      "essential": false,
       "kids": false,
-      "note": "Di Mario Monicelli."
+      "note": "Un classico del Natale all'italiana. Di Mario Monicelli."
+    },
+    {
+      "id": "merry-christmas",
+      "title": "Merry Christmas",
+      "year": 2001,
+      "type": "film",
+      "category": "Made in Italy",
+      "minutes": 98,
+      "essential": false,
+      "kids": false,
+      "note": "Boldi e De Sica, regia di Neri Parenti."
     },
     {
       "id": "natale-sul-nilo",

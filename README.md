@@ -9,8 +9,8 @@ Funziona su telefono e computer, si installa sulla schermata Home come un'app e 
 ## Cosa fa
 
 - **Countdown**: giorni, ore, minuti e secondi a Natale. Il 25 dicembre mostra "Buon Natale!"; dal 26 conta verso il Natale successivo.
-- **137 titoli in due schede separate**:
-  - *Film* (109), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
+- **141 titoli in due schede separate**:
+  - *Film* (113), divisi per genere: Commedie per tutta la famiglia, Animazione, Romantici, Natale alternativo, Made in Italy, Classici intramontabili, Mondi magici (le saghe di Harry Potter, della Terra di Mezzo e di Star Wars).
   - *Serie TV & Speciali* (28): Speciali TV, Episodi natalizi di serie famose e Serie TV ambientate a Natale (miniserie o prima stagione).
 - **Badge**:
   - `Essential`: va visto almeno una volta l'anno. Sono 24.
