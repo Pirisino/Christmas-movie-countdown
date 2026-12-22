@@ -1,6 +1,6 @@
 {
   "country": "IT",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "items": {
     "mamma-ho-perso-l-aereo": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "mamma-ho-riperso-l-aereo-mi-sono-smarrito-a-new-york": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
@@ -105,7 +105,7 @@
     "il-signore-degli-anelli-le-due-torri": {"flatrate": ["Prime Video", "Disney+", "HBO Max", "NOW", "Sky Go", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"]},
     "il-signore-degli-anelli-il-ritorno-del-re": {"flatrate": ["Prime Video", "Disney+", "HBO Max", "NOW", "Sky Go", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"]},
     "star-wars-episodio-i-la-minaccia-fantasma": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
-    "star-wars-episodio-ii-l-attacco-dei-cloni": {"flatrate": ["Disney+"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
+    "star-wars-episodio-ii-l-attacco-dei-cloni": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "star-wars-episodio-iii-la-vendetta-dei-sith": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "solo-a-star-wars-story": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "rogue-one-a-star-wars-story": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
@@ -121,7 +121,7 @@
     "il-pupazzo-di-neve": {},
     "shrekkati-per-le-feste": {},
     "robin-robin": {"flatrate": ["Netflix"]},
-    "guardiani-della-galassia-holiday-special": {"flatrate": ["Disney+"]},
+    "guardiani-della-galassia-holiday-special": {"flatrate": ["Disney+", "TimVision"]},
     "i-simpson-un-natale-da-cani": {"flatrate": ["Disney+", "TimVision"]},
     "mr-bean-buon-natale-mr-bean": {"flatrate": ["Prime Video", "TimVision"]},
     "seinfeld-the-strike": {"flatrate": ["Netflix"]},
