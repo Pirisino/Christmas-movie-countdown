@@ -1,6 +1,6 @@
 {
   "country": "IT",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": {
     "mamma-ho-perso-l-aereo": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "mamma-ho-riperso-l-aereo-mi-sono-smarrito-a-new-york": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
@@ -43,7 +43,7 @@
     "un-principe-per-natale": {"flatrate": ["Netflix"]},
     "last-christmas": {"flatrate": ["Netflix", "Prime Video", "TimVision"], "rent": ["Apple TV", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"]},
     "die-hard-trappola-di-cristallo": {"flatrate": ["Disney+", "TimVision"], "rent": ["Apple TV", "TimVision", "Rakuten TV"], "buy": ["Apple TV", "TimVision", "Rakuten TV"]},
-    "die-hard-2-58-minuti-per-morire": {"flatrate": ["Disney+"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
+    "die-hard-2-58-minuti-per-morire": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "arma-letale": {"flatrate": ["Prime Video", "NOW", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"]},
     "gremlins": {"flatrate": ["Prime Video", "HBO Max", "NOW", "Sky Go", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV", "Chili"], "buy": ["Prime Video", "TimVision", "Rakuten TV", "Chili"]},
     "ghostbusters": {"flatrate": ["Prime Video", "NOW", "Sky Go"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
