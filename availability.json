@@ -1,6 +1,6 @@
 {
   "country": "IT",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": {
     "mamma-ho-perso-l-aereo": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
     "mamma-ho-riperso-l-aereo-mi-sono-smarrito-a-new-york": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "TimVision", "Rakuten TV"]},
@@ -35,7 +35,7 @@
     "love-actually-l-amore-davvero": {"flatrate": ["Prime Video", "TimVision"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
     "harry-ti-presento-sally": {"rent": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"]},
     "c-e-posta-per-te": {"flatrate": ["NOW", "Sky Go"], "rent": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"]},
-    "il-diario-di-bridget-jones": {"flatrate": ["Netflix", "Prime Video"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
+    "il-diario-di-bridget-jones": {"flatrate": ["Netflix", "Prime Video", "TimVision"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
     "un-amore-tutto-suo": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV"], "buy": ["Prime Video", "Apple TV"]},
     "the-family-man": {"free": ["Mediaset Infinity"], "rent": ["Prime Video", "Apple TV"], "buy": ["Prime Video", "Apple TV"]},
     "serendipity-quando-l-amore-e-magia": {"flatrate": ["NOW", "Sky Go", "TimVision"], "rent": ["Prime Video", "Apple TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Chili"]},
@@ -76,7 +76,7 @@
     "io-sono-babbo-natale": {"flatrate": ["Prime Video", "TimVision"], "free": ["RaiPlay"]},
     "la-vita-e-meravigliosa": {"rent": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Rakuten TV", "Chili"]},
     "miracolo-nella-34a-strada": {"flatrate": ["Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV"], "buy": ["Prime Video", "Apple TV"]},
-    "miracolo-nella-34a-strada-1994": {"flatrate": ["Prime Video", "Disney+", "TimVision"], "free": ["Mediaset Infinity"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
+    "miracolo-nella-34a-strada-1994": {"flatrate": ["Prime Video", "Disney+", "TimVision"], "rent": ["Prime Video", "Apple TV", "Rakuten TV"], "buy": ["Prime Video", "Apple TV", "Rakuten TV"]},
     "scrivimi-fermo-posta": {"rent": ["Chili"], "buy": ["Chili"]},
     "la-taverna-dell-allegria": {"rent": ["Prime Video", "Apple TV", "Chili"], "buy": ["Prime Video", "Apple TV", "Chili"]},
     "la-moglie-del-vescovo": {},
